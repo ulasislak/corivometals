@@ -149,6 +149,8 @@ export type Copy = {
     sendTitle: string;
     send: string[];
     note: string;
+    guidesTitle: string;
+    guides: Array<{ href: string; title: string; description: string }>;
   };
   quotePage: { title: string; description: string; kicker: string; heading: string; lede: string; crumb: string };
   thanks: { title: string; description: string; kicker: string; heading: string; body: string; reference: string; referenceMissing: string; back: string };
@@ -609,6 +611,34 @@ const en: Copy = {
       "Any test, marking, or packing rule that must appear on the quote. If a standard or certificate is required, name it in the notes so the quote can confirm or decline it.",
     ],
     note: "Corivo does not publish a fixed list of military or aerospace certificates on this website. If your program needs a named standard, test, or document pack, write it on the request. The quote states what is included.",
+    guidesTitle: "Guides and definitions",
+    guides: [
+      {
+        href: "/wiring-harness-manufacturing",
+        title: "Wiring harness manufacturing",
+        description: "What the workshop builds from your drawing and what the quote confirms.",
+      },
+      {
+        href: "/cable-assemblies",
+        title: "Cable assemblies",
+        description: "Single-run and multi-end assemblies versus branched harnesses.",
+      },
+      {
+        href: "/how-to-get-a-wiring-harness-quote",
+        title: "How to get a wiring harness quote",
+        description: "Drawing, BOM, quantity, and test checklist for a complete RFQ.",
+      },
+      {
+        href: "/what-is-a-wiring-harness",
+        title: "What is a wiring harness?",
+        description: "Plain-language definition for buyers and engineers.",
+      },
+      {
+        href: "/glossary-wiring-harness",
+        title: "Wiring harness (glossary)",
+        description: "Short glossary entry for harness, loom, and related terms.",
+      },
+    ],
   },
   quotePage: {
     title: "Request a quote",
@@ -1148,6 +1178,34 @@ function turkish(): Copy {
       "Teklifte görünmesi gereken test, markalama veya paketleme kuralı. Bir standart veya sertifika gerekiyorsa notlara yazın; teklif dahil olup olmadığını doğrular veya reddeder.",
     ],
     note: "Corivo bu sitede sabit bir askeri veya havacılık sertifika listesi yayımlamaz. Programınız adlı bir standart, test veya belge paketi istiyorsa talebe yazın. Teklif neyin dahil olduğunu belirtir.",
+    guidesTitle: "Rehberler ve tanımlar",
+    guides: [
+      {
+        href: "/wiring-harness-manufacturing",
+        title: "Kablaj üretimi",
+        description: "Atölyenin çiziminizden ne ürettiği ve teklifin neyi doğruladığı.",
+      },
+      {
+        href: "/cable-assemblies",
+        title: "Kablo montajları",
+        description: "Tek hatlı ve çok uçlu montajlar ile dallı kablaj farkı.",
+      },
+      {
+        href: "/how-to-get-a-wiring-harness-quote",
+        title: "Kablaj teklifi nasıl alınır",
+        description: "Çizim, BOM, adet ve test kontrol listesi.",
+      },
+      {
+        href: "/what-is-a-wiring-harness",
+        title: "Kablaj nedir?",
+        description: "Alıcı ve mühendisler için sade tanım.",
+      },
+      {
+        href: "/glossary-wiring-harness",
+        title: "Kablaj (sözlük)",
+        description: "Kablaj, loom ve ilgili terimler için kısa sözlük maddesi.",
+      },
+    ],
   };
   copy.quotePage = {
     title: "Teklif iste",

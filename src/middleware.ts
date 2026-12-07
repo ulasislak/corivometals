@@ -9,8 +9,35 @@ function localeFromAccept(accept: string): Locale {
   return "en";
 }
 
+/** Strip /en|/de|/tr so legacy checks work for both bare and localized paths. */
+function barePath(pathname: string): string {
+  const stripped = pathname.replace(/^\/(en|de|tr)(?=\/|$)/, "");
+  return stripped.length > 0 ? stripped : "/";
+}
+
+/**
+ * Old getcorivo.com CMMS / industry pages. They are not in this app.
+ * Return 410 immediately — do not 307 into /en/... and then 404 (that keeps junk in the index).
+ */
+function isLegacyGonePath(pathname: string): boolean {
+  const path = barePath(pathname);
+  return path === "/guides" || path.startsWith("/guides/") || path === "/for" || path.startsWith("/for/");
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (isLegacyGonePath(pathname)) {
+    return new NextResponse("Gone. This page is no longer published on getcorivo.com.", {
+      status: 410,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "public, max-age=86400",
+        "x-robots-tag": "noindex",
+      },
+    });
+  }
+
   const matched = pathname.match(/^\/(en|de|tr)(?=\/|$)/);
   if (isLocale(matched?.[1])) {
     const requestHeaders = new Headers(request.headers);

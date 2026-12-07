@@ -21,6 +21,8 @@
 - [Welding assemblies](https://www.getcorivo.com/en/welding-assemblies): Welded frames and boxes
 - [Surface finishing](https://www.getcorivo.com/en/surface-finishing): Powder coat and related finishes
 - [Laser cutting cost drivers](https://www.getcorivo.com/en/laser-cutting-cost-drivers): What moves laser price
+- [Wiring harness manufacturing](https://www.getcorivo.com/en/wiring-harness-manufacturing): Custom harnesses and looms to drawing
+- [Cable assemblies](https://www.getcorivo.com/en/cable-assemblies): Single-run and multi-end cable assemblies
 
 ## Materials
 
@@ -41,7 +43,10 @@
 - [Sheet metal from Turkey](https://www.getcorivo.com/en/sheet-metal-from-turkey): Sourcing fabricated parts from Turkey
 - [Turkey vs China vs Eastern Europe](https://www.getcorivo.com/en/turkey-vs-china-vs-eastern-europe-sourcing): Sourcing comparison for European buyers
 - [Sheet metal DFM guidelines](https://www.getcorivo.com/en/sheet-metal-dfm-guidelines): Design rules that quote cleanly
+- [How to get a wiring harness quote](https://www.getcorivo.com/en/how-to-get-a-wiring-harness-quote): Drawing, BOM, and quantity checklist
+- [What is a wiring harness](https://www.getcorivo.com/en/what-is-a-wiring-harness): Plain-language definition for buyers
 - [Glossary](https://www.getcorivo.com/en/glossary): Fabrication terms (kerf, K-factor, nesting, DFM, ISO 2768)
+- [Wiring harness (glossary)](https://www.getcorivo.com/en/glossary-wiring-harness): Definition of wiring harness / loom
 
 ## Product hubs
 

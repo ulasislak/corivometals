@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { PageHeader } from "@/components/page-header";
 import { readPage } from "@/i18n/page";
+import { hrefFor } from "@/i18n/locale";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function WiringHarnessesPage({ params }: Props) {
-  const { copy } = readPage((await params).lang);
+  const { locale, copy } = readPage((await params).lang);
   const page = copy.wiring;
 
   return (
@@ -84,6 +86,25 @@ export default async function WiringHarnessesPage({ params }: Props) {
               ))}
             </ol>
           </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-950">{page.guidesTitle}</h2>
+          <ul className="mt-6 divide-y divide-slate-200 border border-slate-300 bg-white">
+            {page.guides.map((guide) => (
+              <li key={guide.href}>
+                <Link
+                  href={hrefFor(locale, guide.href)}
+                  className="flex flex-col gap-1 px-5 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                >
+                  <span className="font-semibold text-slate-950 underline decoration-amber-800/40 underline-offset-4">
+                    {guide.title}
+                  </span>
+                  <span className="text-sm leading-relaxed text-slate-600 sm:max-w-xl sm:text-right">{guide.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <p className="max-w-3xl border-t border-slate-200 pt-6 text-sm leading-relaxed text-slate-600">{page.note}</p>

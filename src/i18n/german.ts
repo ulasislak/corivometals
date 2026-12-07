@@ -304,6 +304,34 @@ export function applyGerman(copy: Copy): void {
       "Jede Prüf-, Markierungs- oder Verpackungsregel, die im Angebot stehen muss. Wird eine Norm oder ein Zertifikat verlangt, nennen Sie es in den Notizen, damit das Angebot es bestätigen oder ablehnen kann.",
     ],
     note: "Corivo veröffentlicht auf dieser Website keine feste Liste militärischer oder luftfahrttechnischer Zertifikate. Braucht Ihr Programm eine benannte Norm, Prüfung oder Dokumentenmappe, schreiben Sie das in die Anfrage. Das Angebot sagt, was enthalten ist.",
+    guidesTitle: "Leitfäden und Definitionen",
+    guides: [
+      {
+        href: "/wiring-harness-manufacturing",
+        title: "Kabelbaumfertigung",
+        description: "Was die Werkstatt nach Ihrer Zeichnung baut und was das Angebot bestätigt.",
+      },
+      {
+        href: "/cable-assemblies",
+        title: "Kabelkonfektion",
+        description: "Einzelstränge und mehrendige Konfektionen gegenüber verzweigten Kabelbäumen.",
+      },
+      {
+        href: "/how-to-get-a-wiring-harness-quote",
+        title: "Kabelbaum-Angebot anfragen",
+        description: "Checkliste für Zeichnung, Stückliste, Menge und Prüfungen.",
+      },
+      {
+        href: "/what-is-a-wiring-harness",
+        title: "Was ist ein Kabelbaum?",
+        description: "Klare Definition für Einkäufer und Ingenieure.",
+      },
+      {
+        href: "/glossary-wiring-harness",
+        title: "Kabelbaum (Glossar)",
+        description: "Kurzer Glossareintrag zu Kabelbaum, Loom und verwandten Begriffen.",
+      },
+    ],
   };
   copy.quotePage = {
     title: "Angebot anfragen",

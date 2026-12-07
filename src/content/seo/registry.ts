@@ -57,6 +57,16 @@ import { glossaryNestingEn } from "@/content/seo/pages/glossary-nesting.en";
 import { glossaryNestingTr } from "@/content/seo/pages/glossary-nesting.tr";
 import { glossaryDfmEn } from "@/content/seo/pages/glossary-dfm.en";
 import { glossaryDfmTr } from "@/content/seo/pages/glossary-dfm.tr";
+import { wiringHarnessManufacturingEn } from "@/content/seo/pages/wiring-harness-manufacturing.en";
+import { wiringHarnessManufacturingTr } from "@/content/seo/pages/wiring-harness-manufacturing.tr";
+import { cableAssembliesEn } from "@/content/seo/pages/cable-assemblies.en";
+import { cableAssembliesTr } from "@/content/seo/pages/cable-assemblies.tr";
+import { howToGetAWiringHarnessQuoteEn } from "@/content/seo/pages/how-to-get-a-wiring-harness-quote.en";
+import { howToGetAWiringHarnessQuoteTr } from "@/content/seo/pages/how-to-get-a-wiring-harness-quote.tr";
+import { whatIsAWiringHarnessEn } from "@/content/seo/pages/what-is-a-wiring-harness.en";
+import { whatIsAWiringHarnessTr } from "@/content/seo/pages/what-is-a-wiring-harness.tr";
+import { glossaryWiringHarnessEn } from "@/content/seo/pages/glossary-wiring-harness.en";
+import { glossaryWiringHarnessTr } from "@/content/seo/pages/glossary-wiring-harness.tr";
 
 const bundles: Record<string, SeoLocaleBundle> = {
   "sheet-metal-fabrication": { en: sheetMetalFabricationEn, tr: sheetMetalFabricationTr },
@@ -90,6 +100,14 @@ const bundles: Record<string, SeoLocaleBundle> = {
   "glossary-iso-2768": { en: glossaryIso2768En, tr: glossaryIso2768Tr },
   "glossary-nesting": { en: glossaryNestingEn, tr: glossaryNestingTr },
   "glossary-dfm": { en: glossaryDfmEn, tr: glossaryDfmTr },
+  "wiring-harness-manufacturing": { en: wiringHarnessManufacturingEn, tr: wiringHarnessManufacturingTr },
+  "cable-assemblies": { en: cableAssembliesEn, tr: cableAssembliesTr },
+  "how-to-get-a-wiring-harness-quote": {
+    en: howToGetAWiringHarnessQuoteEn,
+    tr: howToGetAWiringHarnessQuoteTr,
+  },
+  "what-is-a-wiring-harness": { en: whatIsAWiringHarnessEn, tr: whatIsAWiringHarnessTr },
+  "glossary-wiring-harness": { en: glossaryWiringHarnessEn, tr: glossaryWiringHarnessTr },
 };
 
 const staticHubs: Record<string, Record<Locale, { title: string; description: string }>> = {

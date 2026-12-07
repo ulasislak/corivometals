@@ -16,6 +16,7 @@ function published(locale: Locale): string {
     sheet: copy.sheet,
     enclosures: copy.enclosures,
     cnc: copy.cnc,
+    wiring: copy.wiring,
     privacy: copy.privacy,
     terms: copy.terms,
     form: copy.form,
@@ -46,8 +47,9 @@ describe("locale copy", () => {
     expect(de.form.annualUnknown).toBe("Weiß ich noch nicht");
     expect(tr.form.countries.Germany).toBe("Almanya");
     expect(de.form.countries.Germany).toBe("Deutschland");
-    expect(tr.form.materials.DC01).toContain("sac");
-    expect(de.form.materials.DC01).toContain("Stahlblech");
+    expect(tr.form.materialExamples.length).toBeGreaterThan(5);
+    expect(de.form.materialExamples.length).toBeGreaterThan(5);
+    expect(en.form.materialPlaceholder.toLowerCase()).not.toContain("select");
   });
 
   it("does not publish banned claims", () => {

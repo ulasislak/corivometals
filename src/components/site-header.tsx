@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { BrandMark } from "@/components/brand-mark";
 import { getCopy } from "@/i18n/copy";
 import { hrefFor, localeFromPath, locales, stripLocale, switchLocale } from "@/i18n/locale";
 import { primaryButton } from "@/components/styles";
@@ -32,8 +33,13 @@ export function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-page items-center justify-between gap-3 px-4 py-3">
-        <Link href={hrefFor(lang, "/")} className="font-mono text-sm font-semibold tracking-[0.22em] text-slate-950" aria-label={copy.homeAria}>
-          CORIVO
+        <Link
+          href={hrefFor(lang, "/")}
+          className="inline-flex items-center gap-2.5 text-slate-950"
+          aria-label={copy.homeAria}
+        >
+          <BrandMark className="h-8 w-8 shrink-0" />
+          <span className="font-mono text-sm font-semibold tracking-[0.22em]">CORIVO</span>
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-x-4 lg:flex">
           {copy.header.map((link) => {

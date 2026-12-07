@@ -21,18 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const photos = {
-  tolerance: { src: "/home/sheet-metal.jpg", width: 1600, height: 1067 },
-  finish: { src: "/home/enclosure.jpg", width: 1600, height: 1067 },
+  sheet: { src: "/home/sheet-metal.jpg", width: 1600, height: 1067 },
+  enclosure: { src: "/home/enclosure.jpg", width: 1600, height: 1067 },
   cnc: { src: "/home/cnc.jpg", width: 1400, height: 1120 },
+  wiring: { src: "/home/wiring.jpg", width: 1600, height: 1067 },
 } as const;
 
 export default async function HomePage({ params }: Props) {
   const { locale, copy } = readPage((await params).lang);
-  const tables = {
-    tolerance: copy.tables.tolerance,
-    finish: copy.tables.finish,
-    cnc: copy.tables.cnc,
-  };
   return (
     <>
       <HomeHero
@@ -76,46 +72,60 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="products" className="scroll-mt-20 border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-page px-4 py-12 sm:py-16">
-          <p className="font-mono text-xs tracking-[0.18em] text-amber-800">{copy.home.productsKicker}</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{copy.home.productsTitle}</h2>
-          <p className="mt-3 max-w-2xl text-slate-700">{copy.home.productsText}</p>
-          <div className="mt-4">
-            {copy.home.families.map((family) => (
-              <article key={family.href} className="grid gap-6 border-t border-slate-200 py-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-10">
-                <div>
-                  <img
-                    src={photos[family.table].src}
-                    alt={family.imageAlt}
-                    width={photos[family.table].width}
-                    height={photos[family.table].height}
-                    className="aspect-[4/3] w-full border border-slate-300 object-cover"
-                  />
-                  <h3 className="mt-4 text-xl font-semibold text-slate-950">{family.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{family.text}</p>
-                  <Link
-                    href={hrefFor(locale, family.href)}
-                    className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-amber-800 underline decoration-amber-800/40 underline-offset-4"
-                  >
-                    {family.link}
-                  </Link>
-                </div>
-                <SpecTable table={tables[family.table]} />
-              </article>
-            ))}
+      <section id="products" className="scroll-mt-20 border-b border-slate-200 bg-slate-950 text-white">
+        <div className="mx-auto max-w-page px-4 py-14 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.18em] text-amber-400">{copy.home.productsKicker}</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{copy.home.productsTitle}</h2>
+            <p className="mt-3 text-slate-300">{copy.home.productsText}</p>
           </div>
-          <p className="mt-8 border-t border-slate-200 pt-4 text-[11px] leading-relaxed text-slate-500">
-            {copy.home.photoNote}{" "}
-            <PhotoCredit href="https://www.pexels.com/photo/close-up-of-precision-machined-metal-parts-28752153/">Connor Lucock, Pexels</PhotoCredit>
-            {". "}
-            <PhotoCredit href="https://www.pexels.com/photo/industrial-laser-cutting-machine-in-action-29988988/">Cemrecan Yurtman, Pexels</PhotoCredit>
-            {". "}
-            <PhotoCredit href="https://www.pexels.com/photo/industrial-powder-coating-process-in-workshop-36184235/">Full Blown Coatings, Pexels</PhotoCredit>
-            {". "}
-            <PhotoCredit href="https://www.pexels.com/photo/close-up-photo-of-metal-tool-10406128/">Daniel Smyth, Pexels</PhotoCredit>
-            .
-          </p>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {copy.home.families.map((family, index) => {
+              const photo = photos[family.image];
+              return (
+                <Link
+                  key={family.href}
+                  href={hrefFor(locale, family.href)}
+                  className="group relative flex min-h-[22rem] flex-col overflow-hidden border border-white/10 bg-slate-900 transition duration-300 hover:border-amber-400/50"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img
+                      src={photo.src}
+                      alt={family.imageAlt}
+                      width={photo.width}
+                      height={photo.height}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                    <span className="absolute left-4 top-4 font-mono text-[11px] tracking-[0.2em] text-amber-300">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <h3 className="text-xl font-semibold tracking-tight text-white">{family.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{family.text}</p>
+                    {family.sectors ? (
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {family.sectors.map((sector) => (
+                          <li
+                            key={sector}
+                            className="border border-white/15 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-200"
+                          >
+                            {sector}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition group-hover:gap-3">
+                      {family.link}
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -123,10 +133,11 @@ export default async function HomePage({ params }: Props) {
         <div className="mx-auto max-w-page px-4 py-12 sm:py-16">
           <p className="font-mono text-xs tracking-[0.18em] text-amber-800">{copy.home.whyKicker}</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{copy.home.whyTitle}</h2>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {copy.reasons.map((reason) => (
-              <article key={reason.title} className="border border-slate-300 bg-white p-5">
-                <h3 className="text-lg font-semibold text-slate-950">{reason.title}</h3>
+          <div className="mt-8 grid gap-px overflow-hidden border border-slate-300 bg-slate-300 lg:grid-cols-3">
+            {copy.reasons.map((reason, index) => (
+              <article key={reason.title} className="bg-white p-6">
+                <p className="font-mono text-[11px] tracking-[0.18em] text-amber-800">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-lg font-semibold text-slate-950">{reason.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-700">{reason.text}</p>
               </article>
             ))}
@@ -152,13 +163,5 @@ export default async function HomePage({ params }: Props) {
       <CtaBand href="/#quote" />
       <JsonLd data={faqPageJsonLd(copy.faq.items, locale)} />
     </>
-  );
-}
-
-function PhotoCredit({ href, children }: { href: string; children: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-slate-300 underline-offset-2">
-      {children}
-    </a>
   );
 }

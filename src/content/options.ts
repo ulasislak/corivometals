@@ -25,18 +25,16 @@ export const OTHER_COUNTRIES = [
 
 export const COUNTRIES = [...FOCUS_COUNTRIES, ...OTHER_COUNTRIES] as const;
 
-export const MATERIALS = [
-  { value: "DC01", label: "DC01 cold-rolled steel" },
-  { value: "S235JR", label: "S235JR" },
-  { value: "galvanized", label: "Galvanized steel" },
-  { value: "304", label: "Stainless 304" },
-  { value: "316", label: "Stainless 316" },
-  { value: "aluminium-5052", label: "Aluminium 5052" },
-] as const;
-
-export type MaterialValue = (typeof MATERIALS)[number]["value"];
+/** Legacy slug → display label for older inbox rows. New RFQs store free text. */
+const LEGACY_MATERIAL_LABELS: Record<string, string> = {
+  DC01: "DC01 cold-rolled steel",
+  S235JR: "S235JR",
+  galvanized: "Galvanized steel",
+  "304": "Stainless 304",
+  "316": "Stainless 316",
+  "aluminium-5052": "Aluminium 5052",
+};
 
 export function materialLabel(value: string): string {
-  const found = MATERIALS.find((item) => item.value === value);
-  return found?.label ?? value;
+  return LEGACY_MATERIAL_LABELS[value] ?? value;
 }

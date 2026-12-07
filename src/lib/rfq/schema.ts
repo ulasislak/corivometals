@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COUNTRIES, MATERIALS, type MaterialValue } from "@/content/options";
+import { COUNTRIES } from "@/content/options";
 import { cleanPage, cleanReferrer, cleanUtm } from "@/lib/rfq/attribution";
 import {
   fileRuleError,
@@ -10,14 +10,6 @@ import {
   type FileMeta,
 } from "@/lib/rfq/files";
 
-const materialTuple = tupleOf(MATERIALS.map((item) => item.value));
-
-function tupleOf<T extends string>(values: readonly T[]): [T, ...T[]] {
-  const [first, ...rest] = values;
-  if (!first) throw new Error("Expected a non-empty list.");
-  return [first, ...rest];
-}
-
 export const ANNUAL_UNKNOWN = "unknown";
 const MIN_PART_NOTE = 12;
 
@@ -26,7 +18,7 @@ export type RfqPayload = {
   company: string;
   email: string;
   country: (typeof COUNTRIES)[number] | null;
-  material: MaterialValue;
+  material: string;
   thickness: string | null;
   quantity: string;
   estimatedAnnualQuantity: string;
@@ -78,7 +70,11 @@ const rfqSchema = z.object({
       (value) => value === "" || (COUNTRIES as readonly string[]).includes(value),
       "Select a country.",
     ),
-  material: z.enum(materialTuple, { errorMap: () => ({ message: "Select a material." }) }),
+  material: z
+    .string({ required_error: "Enter the material.", invalid_type_error: "Enter the material." })
+    .trim()
+    .min(1, "Enter the material.")
+    .max(160, "Material is too long."),
   thickness: z
     .string({ invalid_type_error: "Enter a thickness in millimetres." })
     .trim()

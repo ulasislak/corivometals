@@ -3,7 +3,7 @@ import { seoSitemapPaths } from "@/content/seo/registry";
 export const siteName = "Corivo";
 
 export const siteDescription =
-  "Custom sheet metal parts, enclosures, and CNC parts. Quote in 2 business days, with a price, a lead time, and a manufacturability note. We ship worldwide.";
+  "Custom sheet metal parts, enclosures, CNC parts, and wiring harnesses. Quote in 2 business days, with a price, a lead time, and a manufacturability note. We ship worldwide.";
 
 function trimTrailingSlash(value: string): string {
   return value.replace(/\/+$/, "");
@@ -47,6 +47,7 @@ const coreRoutes = [
   { path: "/sheet-metal", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/enclosures", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/cnc-parts", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/wiring-harnesses", changeFrequency: "monthly" as const, priority: 0.85 },
   { path: "/industries", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/how-it-works", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/faq", changeFrequency: "monthly" as const, priority: 0.7 },

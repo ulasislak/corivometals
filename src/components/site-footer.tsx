@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
+import { BrandMark } from "@/components/brand-mark";
 import { getCopy } from "@/i18n/copy";
 import { hrefFor, isLocale, type Locale } from "@/i18n/locale";
 import { company, contactEmail, contactPhone } from "@/lib/site";
@@ -13,7 +14,10 @@ export async function SiteFooter() {
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto grid max-w-page gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-mono text-sm font-semibold tracking-[0.22em] text-slate-950">CORIVO</p>
+          <div className="flex items-center gap-2.5">
+            <BrandMark className="h-7 w-7 shrink-0" />
+            <p className="font-mono text-sm font-semibold tracking-[0.22em] text-slate-950">CORIVO</p>
+          </div>
           <p className="mt-3 text-sm leading-relaxed text-slate-700">
             {copy.description}
           </p>

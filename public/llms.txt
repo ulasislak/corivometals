@@ -1,6 +1,6 @@
 # Corivo
 
-> Custom sheet metal, welded enclosures, and CNC parts. Quote in 2 business days with price, lead time, and manufacturability note. Ships worldwide. Site languages: English, German, Turkish.
+> Custom sheet metal, welded enclosures, CNC parts, and wiring harnesses. Quote in 2 business days with price, lead time, and manufacturability note. Ships worldwide. Site languages: English, German, Turkish.
 
 ## Primary
 
@@ -48,11 +48,12 @@
 - [Sheet metal](https://www.getcorivo.com/en/sheet-metal): Product overview
 - [Enclosures](https://www.getcorivo.com/en/enclosures): Welded boxes and powder coat
 - [CNC parts](https://www.getcorivo.com/en/cnc-parts): CNC product overview
+- [Wiring harnesses](https://www.getcorivo.com/en/wiring-harnesses): Cable assemblies for industrial and defense programs
 
 ## Company
 
 - [About](https://www.getcorivo.com/en/about): Who Corivo serves
-- [Industries](https://www.getcorivo.com/en/industries): Machine builders, cabinets, HVAC
+- [Industries](https://www.getcorivo.com/en/industries): Machine builders, cabinets, HVAC, defense
 - [Imprint](https://www.getcorivo.com/en/imprint): Legal operator details (env-configured)
 - [Privacy](https://www.getcorivo.com/en/privacy): Enquiry and drawing handling
 - [Terms](https://www.getcorivo.com/en/terms): Website terms

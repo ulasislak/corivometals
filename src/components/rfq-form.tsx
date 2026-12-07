@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { FOCUS_COUNTRIES, MATERIALS, OTHER_COUNTRIES } from "@/content/options";
+import { FOCUS_COUNTRIES, OTHER_COUNTRIES } from "@/content/options";
 import { getCopy } from "@/i18n/copy";
 import { hrefFor, localeFromPath } from "@/i18n/locale";
 import { localizeMessage } from "@/i18n/messages";
@@ -227,7 +227,7 @@ export function RfqForm({ id = "quote" }: { id?: string }) {
     }
 
     if (target === 2) {
-      if (!String(data.get("material") ?? "")) errors.material = "Select a material.";
+      if (!String(data.get("material") ?? "").trim()) errors.material = "Enter the material.";
       const quantity = String(data.get("quantity") ?? "").trim();
       if (!quantity || !/^\d{1,7}$/.test(quantity) || Number(quantity) < 1) {
         errors.quantity = "Enter the quantity as a whole number of pieces.";
@@ -567,35 +567,53 @@ export function RfqForm({ id = "quote" }: { id?: string }) {
           </div>
 
           <div className={step === 2 ? "grid gap-4" : "hidden"} aria-hidden={step !== 2}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field
-                label={copy.material}
+            <Field
+              label={copy.material}
+              required
+              error={fieldErrors.material ? t(fieldErrors.material) : undefined}
+              hint={copy.materialHint}
+              fieldId={field("material")}
+            >
+              <input
+                id={field("material")}
+                name="material"
                 required
-                error={fieldErrors.material ? t(fieldErrors.material) : undefined}
-                hint={copy.materialHint}
-                fieldId={field("material")}
-              >
-                <select id={field("material")} name="material" required defaultValue="" className={fieldClass}>
-                  <option value="" disabled>
-                    {copy.materialPlaceholder}
-                  </option>
-                  {MATERIALS.map((material) => (
-                    <option key={material.value} value={material.value}>
-                      {copy.materials[material.value] ?? material.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field
-                label={copy.quantity}
-                required
-                error={fieldErrors.quantity ? t(fieldErrors.quantity) : undefined}
-                hint={copy.quantityHint}
-                fieldId={field("quantity")}
-              >
-                <input id={field("quantity")} name="quantity" inputMode="numeric" required className={fieldClass} />
-              </Field>
-            </div>
+                maxLength={160}
+                autoComplete="off"
+                placeholder={copy.materialPlaceholder}
+                className={fieldClass}
+              />
+            </Field>
+            {copy.materialExamples.length > 0 ? (
+              <div className="flex flex-wrap gap-2" aria-label={copy.material}>
+                {copy.materialExamples.map((example) => (
+                  <button
+                    key={example}
+                    type="button"
+                    className="border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] text-slate-700 transition hover:border-amber-500/50 hover:bg-amber-50 hover:text-slate-950"
+                    onClick={() => {
+                      const input = document.getElementById(field("material"));
+                      if (!(input instanceof HTMLInputElement)) return;
+                      input.value = example;
+                      input.dispatchEvent(new Event("input", { bubbles: true }));
+                      clearStepErrors(2);
+                      setPending(null);
+                    }}
+                  >
+                    {example}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <Field
+              label={copy.quantity}
+              required
+              error={fieldErrors.quantity ? t(fieldErrors.quantity) : undefined}
+              hint={copy.quantityHint}
+              fieldId={field("quantity")}
+            >
+              <input id={field("quantity")} name="quantity" inputMode="numeric" required className={fieldClass} />
+            </Field>
             <div className="rounded-sm border border-amber-200/80 bg-amber-50/40 px-3 py-3">
               <Field
                 label={copy.annual}

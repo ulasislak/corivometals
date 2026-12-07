@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ConsentPreferences } from "@/components/consent";
-import { ExternalLink } from "@/components/external-link";
 import { PageHeader } from "@/components/page-header";
 import { readPage } from "@/i18n/page";
 import { company, contactEmail } from "@/lib/site";
@@ -22,7 +21,7 @@ export default async function PrivacyPage({ params }: Props) {
       <PageHeader kicker={page.kicker} title={page.heading} lede={page.lede} crumb={page.crumb} path="/privacy" />
       <article className="mx-auto max-w-3xl space-y-4 px-4 py-12 text-slate-800 [&_h2]:pt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-950 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
         <p className="font-mono text-xs text-slate-600">
-          {page.updated} {copy.date}
+          {page.updated} {page.updatedOn}
         </p>
         <h2>{page.who}</h2>
         <p>
@@ -49,23 +48,8 @@ export default async function PrivacyPage({ params }: Props) {
         <p>{page.why}</p>
         <h2>{page.howLongTitle}</h2>
         <p>{page.howLong}</p>
-        <h2>{page.processorsTitle}</h2>
-        <p>{page.processorsLead}</p>
-        <ul>
-          <li>
-            {page.supabase} <ExternalLink href="https://supabase.com/privacy">{page.policy}</ExternalLink>.
-          </li>
-          <li>
-            {page.resend} <ExternalLink href="https://resend.com/legal/privacy-policy">{page.policy}</ExternalLink>.
-          </li>
-          <li>
-            {page.host} <ExternalLink href="https://www.cloudflare.com/privacypolicy/">{page.policy}</ExternalLink>.
-          </li>
-          <li>
-            {page.google} <ExternalLink href="https://policies.google.com/privacy">{page.policy}</ExternalLink>.
-          </li>
-        </ul>
-        <p>{page.region}</p>
+        <h2>{page.storageTitle}</h2>
+        <p>{page.storage}</p>
         <h2>{page.cookiesTitle}</h2>
         <p>{page.cookies}</p>
         <ConsentPreferences />

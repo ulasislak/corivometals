@@ -50,7 +50,15 @@ export type Copy = {
     productsKicker: string;
     productsTitle: string;
     productsText: string;
-    families: Array<{ title: string; text: string; href: string; link: string; table: "tolerance" | "finish" | "cnc"; imageAlt: string }>;
+    families: Array<{
+      title: string;
+      text: string;
+      href: string;
+      link: string;
+      image: "sheet" | "enclosure" | "cnc" | "wiring";
+      imageAlt: string;
+      sectors?: string[];
+    }>;
     cuttingAlt: string;
     photoNote: string;
     heroQuote: string;
@@ -125,6 +133,23 @@ export type Copy = {
     scopeTitle: string;
     scope: string[];
   };
+  wiring: {
+    title: string;
+    description: string;
+    kicker: string;
+    heading: string;
+    lede: string;
+    crumb: string;
+    coversTitle: string;
+    covers: string[];
+    sectorsTitle: string;
+    sectors: Array<{ title: string; text: string }>;
+    scaleTitle: string;
+    scale: string[];
+    sendTitle: string;
+    send: string[];
+    note: string;
+  };
   quotePage: { title: string; description: string; kicker: string; heading: string; lede: string; crumb: string };
   thanks: { title: string; description: string; kicker: string; heading: string; body: string; reference: string; referenceMissing: string; back: string };
   missing: { title: string; body: string; home: string; quote: string };
@@ -137,6 +162,7 @@ export type Copy = {
     lede: string;
     crumb: string;
     updated: string;
+    updatedOn: string;
     who: string;
     controller: string;
     emailLead: string;
@@ -147,14 +173,8 @@ export type Copy = {
     why: string;
     howLongTitle: string;
     howLong: string;
-    processorsTitle: string;
-    processorsLead: string;
-    supabase: string;
-    resend: string;
-    host: string;
-    google: string;
-    policy: string;
-    region: string;
+    storageTitle: string;
+    storage: string;
     cookiesTitle: string;
     cookies: string;
     analyticsOff: string;
@@ -204,6 +224,7 @@ export type Copy = {
     material: string;
     materialHint: string;
     materialPlaceholder: string;
+    materialExamples: string[];
     quantity: string;
     quantityHint: string;
     annual: string;
@@ -241,7 +262,6 @@ export type Copy = {
     removed: string;
     inboxLater: string;
     inboxEmail: string;
-    materials: Record<string, string>;
     countries: Record<string, string>;
   };
 };
@@ -292,8 +312,8 @@ const countriesTr: Record<string, string> = {
 
 const en: Copy = {
   description:
-    "Custom sheet metal, welded enclosures, and CNC parts. Upload a drawing. Quote in 2 business days, with a price, a lead time, and a manufacturability note. We ship worldwide.",
-  ogTitle: "Corivo — Sheet metal parts and enclosures",
+    "Custom sheet metal, welded enclosures, CNC parts, and wiring harnesses. Upload a drawing. Quote in 2 business days, with a price, a lead time, and a manufacturability note. We ship worldwide.",
+  ogTitle: "Corivo — Sheet metal, enclosures, CNC, and wiring",
   date: "21 November 2026",
   notPublished: "Not published yet",
   chrome: {
@@ -309,14 +329,15 @@ const en: Copy = {
       { href: "/sheet-metal", label: "Sheet metal" },
       { href: "/enclosures", label: "Enclosures" },
       { href: "/cnc-parts", label: "CNC parts" },
+      { href: "/wiring-harnesses", label: "Wiring" },
       { href: "/industries", label: "Industries" },
       { href: "/how-it-works", label: "How it works" },
-      { href: "/faq", label: "FAQ" },
     ],
     products: [
       { href: "/sheet-metal", label: "Sheet metal" },
       { href: "/enclosures", label: "Enclosures and welded assemblies" },
       { href: "/cnc-parts", label: "CNC machining" },
+      { href: "/wiring-harnesses", label: "Wiring harnesses" },
     ],
     company: [
       { href: "/industries", label: "Industries" },
@@ -339,10 +360,10 @@ const en: Copy = {
     text: "A complete request gets a reply within 2 business days: price, lead time, and a manufacturability note. Prices stay on the quote.",
   },
   home: {
-    title: "Custom sheet metal parts and enclosures",
-    eyebrow: "SHEET METAL · ENCLOSURES · CNC",
+    title: "Custom sheet metal, enclosures, CNC, and wiring",
+    eyebrow: "SHEET · ENCLOSURE · CNC · WIRING",
     h1: "Upload a drawing. Quote in 2 business days.",
-    lede: "Laser cutting, bending, welded enclosures, and CNC parts. Send DXF, DWG, STEP, or PDF. We ship worldwide.",
+    lede: "Laser cutting, bending, welded enclosures, CNC parts, and wiring harnesses. Send DXF, DWG, STEP, PDF, or a harness drawing. We ship worldwide.",
     trust: "Quote in 2 business days. Manufacturability note with every quote. We ship worldwide.",
     processKicker: "01",
     processTitle: "From file to finished part",
@@ -350,14 +371,14 @@ const en: Copy = {
     productsKicker: "02",
     productsTitle: "What we manufacture",
     productsText:
-      "Sheet metal, welded assemblies, and CNC parts. Grade, finish, and tolerance come from your drawing and are confirmed on the quote.",
+      "Metal fabrication and wiring for industrial, infrastructure, and defense programs. Grade, finish, and build rules come from your drawing and are confirmed on the quote.",
     families: [
       {
         title: "Sheet metal",
         text: "Laser-cut blanks and press-brake parts: covers, brackets, gussets, and chassis pieces. Thickness and bend direction come from the drawing.",
         href: "/sheet-metal",
         link: "Laser cutting and bending",
-        table: "tolerance",
+        image: "sheet",
         imageAlt: "Laser cutting sheet metal",
       },
       {
@@ -365,7 +386,7 @@ const en: Copy = {
         text: "Welded boxes, frames, guards, and cabinets. Name the RAL and the faces that must stay bare when you need powder coating.",
         href: "/enclosures",
         link: "Enclosures and powder coating",
-        table: "finish",
+        image: "enclosure",
         imageAlt: "Powder coating a metal assembly in a finishing booth",
       },
       {
@@ -373,8 +394,17 @@ const en: Copy = {
         text: "Milled and turned parts, from a single prototype to a repeat batch. Threads, fits, and the surfaces that matter go on the drawing.",
         href: "/cnc-parts",
         link: "CNC machining",
-        table: "cnc",
+        image: "cnc",
         imageAlt: "CNC milling a metal block",
+      },
+      {
+        title: "Wiring harnesses",
+        text: "Cable assemblies and harness builds from one-offs to series. Built to your drawing for industrial, vehicle, infrastructure, and defense programs.",
+        href: "/wiring-harnesses",
+        link: "Wiring and cabling",
+        image: "wiring",
+        imageAlt: "Manufactured wiring harness with multi-pin connectors",
+        sectors: ["Defense", "Industrial", "Vehicles", "Infrastructure"],
       },
     ],
     cuttingAlt: "Machined metal parts",
@@ -498,7 +528,7 @@ const en: Copy = {
     coatTitle: "Powder coating",
     coat: [
       "Name the RAL colour and whether the surface is smooth or textured. Mark threads, earth points, and mating faces that must be masked. Coat build is confirmed on the quote after those choices are known. It is not guessed from a photo.",
-      "The same material grades used for sheet metal apply. Stainless, galvanized, mild steel, and aluminium 5052 are the default list.",
+      "Name the substrate grade on the form the same way as for sheet metal — stainless, galvanized, mild steel, aluminium, or another alloy you need. The quote confirms what is included.",
     ],
     arrivesTitle: "What arrives with the goods",
     arrives: [
@@ -527,12 +557,58 @@ const en: Copy = {
     withMiddle: "or an",
     withAfter: ". Say so in the notes when they are one shipment.",
     gradesTitle: "Grades",
-    grades: "The quote form prices DC01, S235JR, galvanized steel, 304, 316, and aluminium 5052. If a turned part needs another grade, name it in the notes. The quote confirms whether that grade is included.",
+    grades: "Write the grade on the quote form as free text — for example DC01, S235JR, 304, 316, AW-5052, AW-6082, copper, or brass. If a turned part needs another grade, name it there or in the notes. The quote confirms whether that grade is included.",
     scopeTitle: "Capability",
     scope: [
       "If a part is outside our partner workshops' capability, we tell you within the quote window.",
       "Milling and turning to the drawing. Complex multi-axis, certified-aerospace, or very tight-tolerance parts are quoted case by case or declined.",
     ],
+  },
+  wiring: {
+    title: "Wiring harnesses and cable assemblies",
+    description:
+      "Custom wiring harnesses and cable assemblies for industrial, vehicle, infrastructure, and defense programs. Small prototype builds and larger series. Quote in 2 business days from your drawing.",
+    kicker: "WIRING",
+    heading: "Wiring harnesses and cable assemblies",
+    lede: "Harnesses and cable assemblies built to your drawing — from a single prototype to a repeat series. The quote confirms build rules, materials, and lead time before production starts.",
+    crumb: "Wiring",
+    coversTitle: "What this page covers",
+    covers: [
+      "Point-to-point harnesses, branched looms, panel jumpers, and cable assemblies with the connectors, labels, and protective sleeving named on your drawing.",
+      "Small one-off builds and larger series use the same quote path. Quantity and annual volume belong on the request so pricing can reflect both the first batch and repeat work.",
+    ],
+    sectorsTitle: "Sectors we wire for",
+    sectors: [
+      {
+        title: "Defense and security platforms",
+        text: "Harnesses for ground systems, shelters, and equipment racks where your drawing and packing list define the build. Standards, tests, and documentation required for a program are named on the quote when you ask for them — they are not invented on this page.",
+      },
+      {
+        title: "Industrial machines and panels",
+        text: "Machine looms, control-cabinet jumpers, and sensor leads that ship with sheet-metal guards or enclosures when you want one shipment.",
+      },
+      {
+        title: "Vehicles and mobile equipment",
+        text: "Power and signal looms for industrial vehicles, mobile plant, and equipment that moves. Name the environment and connector series on the drawing.",
+      },
+      {
+        title: "Infrastructure and energy",
+        text: "Cabinet and field cabling for energy, rail-adjacent, and infrastructure cabinets when the bill of materials is on your drawing.",
+      },
+    ],
+    scaleTitle: "Prototype to series",
+    scale: [
+      "Prototype and first-article builds: short runs for fit checks, first systems, and design freezes.",
+      "Series and repeat kits: the same harness identity across batches, with quantity and estimated annual volume on the quote request.",
+    ],
+    sendTitle: "What to send",
+    send: [
+      "A harness drawing or wiring diagram (PDF), plus a bill of materials when connectors and wire types are fixed.",
+      "Connector series, wire gauge or type, labeling rules, and any shielding or sleeving that must be used.",
+      "Quantity for this order and the estimated annual quantity.",
+      "Any test, marking, or packing rule that must appear on the quote. If a standard or certificate is required, name it in the notes so the quote can confirm or decline it.",
+    ],
+    note: "Corivo does not publish a fixed list of military or aerospace certificates on this website. If your program needs a named standard, test, or document pack, write it on the request. The quote states what is included.",
   },
   quotePage: {
     title: "Request a quote",
@@ -573,9 +649,10 @@ const en: Copy = {
     description: "How Corivo handles quote requests, drawings, analytics cookies, and the rights of people who send an enquiry.",
     kicker: "LEGAL",
     heading: "Privacy",
-    lede: "This page describes what the quote form collects, why it is kept, and who else processes it. It was last updated on 24 November 2026.",
+    lede: "This page describes what the quote form collects, why it is kept, and how drawings are handled. It was last updated on 24 November 2026.",
     crumb: "Privacy",
     updated: "Last updated",
+    updatedOn: "24 November 2026",
     who: "Who is responsible",
     controller: "is the controller for enquiries sent through this website.",
     emailLead: "Privacy requests go to",
@@ -592,16 +669,12 @@ const en: Copy = {
     why: "We use the enquiry to prepare a quote, and if you order, to make and ship the parts and to handle a later batch or a complaint. That is steps toward a contract. The IP hash is a legitimate interest in keeping the form usable. Analytics, when you accept it, is consent. You can reject analytics and still send a quote request.",
     howLongTitle: "How long",
     howLong: "Enquiry records and drawings are kept so we can quote, produce, and refer back to a quote reference. You can ask us to delete an enquiry that did not become an order. Records that became an order are kept for as long as the order, the invoice, and any complaint about the parts require.",
-    processorsTitle: "Who else processes it",
-    processorsLead: "We do not sell enquiry data. These providers process it to run the site:",
-    supabase: "Supabase stores the enquiry row and the private drawing bucket. See the",
-    resend: "Resend sends the notification to us and the receipt to you. See the",
-    host: "Cloudflare hosts the website. See the",
-    google: "Google Tag Manager is on each page. Measurement stays off until you accept analytics. See the",
-    policy: "privacy policy",
-    region: "The region is the one configured on those projects. Their terms describe any transfer outside the country you are in. Drawings are not published on a public page. Download links in the internal notification expire after seven days.",
+    storageTitle: "How we store it",
+    storage:
+      "We do not sell enquiry data. Enquiry details and drawings are stored in a private system used only to prepare the quote and, if you order, to produce the parts. Drawings are not published on a public page. Internal download links for drawings, when used, expire after seven days.",
     cookiesTitle: "Cookies and storage in the browser",
-    cookies: "The quote form does not set an analytics cookie. Google Tag Manager is included on each page so the tag can be found. Analytics storage stays off until you accept. The choice is stored in local storage under corivo-consent. UTM parameters and the external referrer are stored in session storage so they can be attached to the form if you move to another page first. The thank-you page reads the quote reference from session storage.",
+    cookies:
+      "The quote form does not set an analytics cookie. Optional analytics stays off until you accept. The choice is stored in local storage under corivo-consent. UTM parameters and the external referrer are stored in session storage so they can be attached to the form if you move to another page first. The thank-you page reads the quote reference from session storage.",
     analyticsOff: "Analytics is not enabled on this site, so no analytics cookie is set.",
     choice: "Current choice",
     choiceUnset: "not set",
@@ -635,15 +708,19 @@ const en: Copy = {
   },
   tables: {
     material: {
-      caption: "GRADES WE QUOTE",
+      caption: "COMMON GRADES (WRITE ANY ON THE FORM)",
       columns: ["Grade", "Standard", "Form", "Notes for the enquiry"],
       rows: [
         ["DC01", "EN 10130", "Cold-rolled steel sheet", "State thickness in millimetres."],
-        ["S235JR", "EN 10025-2", "Structural steel", "Used for frames, bases, and thicker plate."],
-        ["Galvanized", "EN 10346", "Zinc-coated steel sheet", "Name the coating if you need a specific one, for example Z275."],
-        ["304 / 1.4301", "EN 10088", "Stainless sheet", "Describe the environment in the notes."],
-        ["316 / 1.4401", "EN 10088", "Stainless sheet", "Use when 304 is not the right corrosion choice."],
-        ["AW-5052", "EN 485", "Aluminium sheet", "State the temper if you need one. Otherwise we confirm it on the quote."],
+        ["S235JR / S355JR", "EN 10025-2", "Structural steel / plate", "Frames, bases, and thicker plate."],
+        ["Galvanized", "EN 10346", "Zinc-coated steel sheet", "Name the coating if required, for example Z275."],
+        ["304 / 1.4301", "EN 10088", "Stainless sheet or bar", "Describe the environment in the notes."],
+        ["316 / 1.4401", "EN 10088", "Stainless sheet or bar", "When 304 is not the right corrosion choice."],
+        ["430 / 1.4016", "EN 10088", "Ferritic stainless", "Often used for appliance and trim parts."],
+        ["AW-5052 / AW-5754", "EN 485", "Aluminium sheet", "State temper if required; otherwise confirmed on the quote."],
+        ["AW-6082", "EN 755", "Aluminium bar / plate", "Common for CNC milled and turned parts."],
+        ["Copper / brass", "—", "Sheet, bar, or strip", "Name the alloy on the form if known."],
+        ["Cable / wire", "Per drawing", "Harness and assembly", "Name conductor, insulation, and connector series."],
       ],
     },
     tolerance: {
@@ -682,7 +759,7 @@ const en: Copy = {
       caption: "WHAT THE FORM ASKS FOR",
       columns: ["Field", "Unit", "Why we ask"],
       rows: [
-        ["Material", "Grade from the list", "So the quote prices the right sheet or bar"],
+        ["Material", "Free text (grade, alloy, or cable type)", "So the quote prices the right stock"],
         ["Thickness", "Millimetres, optional", "So blank thickness is not guessed from a PDF when you know it"],
         ["Quantity", "Pieces this order", "So the batch is priced as a batch"],
         ["Estimated annual quantity", "Pieces over twelve months, or not known yet", "So a repeat price can be considered"],
@@ -723,8 +800,9 @@ const en: Copy = {
     notesHint: "Describe the part if you have no drawing. Add RAL, hardware, weld notes, or an NDA request here.",
     email: "Work email",
     material: "Material",
-    materialHint: "Main grade; list others in notes.",
-    materialPlaceholder: "Select a material",
+    materialHint: "Write the grade, alloy, or cable type. Examples below fill the field; edit as needed. List mixed materials in notes.",
+    materialPlaceholder: "e.g. DC01 2 mm, stainless 316, AW-6082, or FLRY 0.75 mm²",
+    materialExamples: ["DC01", "S235JR", "Galvanized Z275", "Stainless 304", "Stainless 316", "AW-5052", "AW-6082", "Copper", "Brass", "Cable harness"],
     quantity: "Quantity (this order)",
     quantityHint: "Pieces in this batch.",
     annual: "Estimated annual quantity",
@@ -762,21 +840,13 @@ const en: Copy = {
     removed: "File removed.",
     inboxLater: "The quote inbox is not configured yet. Try again later.",
     inboxEmail: "The quote inbox is not configured yet. Email",
-    materials: {
-      DC01: "DC01 cold-rolled steel",
-      S235JR: "S235JR",
-      galvanized: "Galvanized steel",
-      "304": "Stainless 304",
-      "316": "Stainless 316",
-      "aluminium-5052": "Aluminium 5052",
-    },
     countries: countriesEn,
   },
 };
 
 en.faq.items = [
-  { question: "What does Corivo supply?", answer: "Corivo supplies custom sheet metal parts, welded enclosures, and CNC parts. A complete request receives a quote within 2 business days. The quote includes a price, a production lead time, and a manufacturability note. We ship worldwide." },
-  { question: "Who are the parts for?", answer: "Manufacturers. Typical buyers are machine and equipment makers, companies that need metal cabinets or housings, and HVAC equipment builders. The same quote path is used for each. There is no country limit." },
+  { question: "What does Corivo supply?", answer: "Corivo supplies custom sheet metal parts, welded enclosures, CNC parts, and wiring harnesses. A complete request receives a quote within 2 business days. The quote includes a price, a production lead time, and a manufacturability note. We ship worldwide." },
+  { question: "Who are the parts for?", answer: "Manufacturers. Typical buyers are machine and equipment makers, companies that need metal cabinets or housings, HVAC equipment builders, and programs that need harnesses for industrial, vehicle, infrastructure, or defense equipment. The same quote path is used for each. There is no country limit." },
   { question: "Where do you ship?", answer: "We ship worldwide. Delivery is EXW, FCA, or DAP, whichever Incoterm is printed on the quote." },
   { question: "Which file formats do you accept?", answer: "We accept DXF, DWG, STEP (including .stp), and PDF. You can attach up to 8 files, and each file can be up to 20 MB. A DXF or STEP file is more reliable than a PDF alone. If you need an NDA before the production drawing is sent, attach a one-page PDF that says so and write it in the notes. We will send an NDA." },
   { question: "What is the minimum order quantity?", answer: "We do not publish one minimum for every part. The quote states the quantity we can make and whether a smaller or larger batch changes the price. Include the estimated annual quantity so the price can reflect repeat production, not only the first batch." },
@@ -791,14 +861,15 @@ en.faq.items = [
 
 en.industries.items = [
   { id: "machine-builders", title: "Machine and equipment makers", lede: "Guards, frames, covers, and welded bases for machines and industrial equipment.", parts: ["Sheet-metal guards and covers", "Machine frames and welded bases", "Brackets and mounting plates", "Cabinets that bolt to a machine"], send: "Send the part drawings you want made, and the assembly only if it explains welds, hinges, or fit-up. Name the grade and the annual quantity.", href: "/sheet-metal", linkLabel: "Sheet metal" },
-  { id: "panel-builders", title: "Cabinets and housings", lede: "Metal cabinets, control housings, doors, and mounting plates. In the electrical trade this buyer is often called a panel builder. Corivo supplies the metal enclosure, not the wiring inside it.", parts: ["Welded boxes and cabinets", "Doors and mounting plates", "Gland plates and DXF cut-outs", "Powder-coated housings"], send: "Put the cut-outs in the DXF. If the box is painted, give the RAL and say which faces or threads must stay bare. A STEP file helps when the box is welded.", href: "/enclosures", linkLabel: "Enclosures" },
+  { id: "panel-builders", title: "Cabinets and housings", lede: "Metal cabinets, control housings, doors, and mounting plates. In the electrical trade this buyer is often called a panel builder. Corivo can supply the metal enclosure and, when you ask, the harnesses that go with it.", parts: ["Welded boxes and cabinets", "Doors and mounting plates", "Gland plates and DXF cut-outs", "Powder-coated housings"], send: "Put the cut-outs in the DXF. If the box is painted, give the RAL and say which faces or threads must stay bare. A STEP file helps when the box is welded.", href: "/enclosures", linkLabel: "Enclosures" },
   { id: "hvac", title: "HVAC equipment", lede: "Housings, duct parts, access panels, and brackets for heating, ventilation, and air-handling equipment, in galvanized steel, stainless, or aluminium.", parts: ["Equipment housings", "Duct sections and transitions", "Access panels", "Galvanized or stainless brackets"], send: "State the environment if it changes the grade. Name the coating on galvanized sheet if a particular class is required.", href: "/sheet-metal", linkLabel: "Sheet metal" },
+  { id: "defense", title: "Defense and security", lede: "Enclosures, machined parts, and wiring harnesses for ground systems, shelters, and equipment racks. Build rules come from your drawing; named standards and document packs are confirmed on the quote when you request them.", parts: ["Welded housings and racks", "CNC brackets and mounts", "Wiring harnesses and cable assemblies", "Powder-coated cabinets"], send: "Send the mechanical drawing or harness diagram, the bill of materials when fixed, quantity, and any standard or test that must appear on the quote. Do not assume a certificate is included unless the quote lists it.", href: "/wiring-harnesses", linkLabel: "Wiring harnesses" },
 ];
 
 function turkish(): Copy {
   const copy: Copy = structuredClone(en);
-  copy.description = "Özel sac, kaynaklı muhafaza ve CNC. Çizimi yükleyin. 2 iş günü içinde fiyat, termin ve üretilebilirlik notu. Dünyanın her yerine gönderim.";
-  copy.ogTitle = "Corivo — Özel sac parçalar ve muhafazalar";
+  copy.description = "Özel sac, kaynaklı muhafaza, CNC ve kablaj. Çizimi yükleyin. 2 iş günü içinde fiyat, termin ve üretilebilirlik notu. Dünyanın her yerine gönderim.";
+  copy.ogTitle = "Corivo — Sac, muhafaza, CNC ve kablaj";
   copy.date = "21 Kasım 2026";
   copy.notPublished = "Henüz yayımlanmadı";
   copy.chrome.skip = "İçeriğe geç";
@@ -813,14 +884,15 @@ function turkish(): Copy {
     { href: "/sheet-metal", label: "Sac" },
     { href: "/enclosures", label: "Muhafazalar" },
     { href: "/cnc-parts", label: "CNC parçalar" },
+    { href: "/wiring-harnesses", label: "Kablaj" },
     { href: "/industries", label: "Sektörler" },
     { href: "/how-it-works", label: "Nasıl çalışır" },
-    { href: "/faq", label: "SSS" },
   ];
   copy.chrome.products = [
     { href: "/sheet-metal", label: "Sac" },
     { href: "/enclosures", label: "Muhafazalar ve kaynaklı montajlar" },
     { href: "/cnc-parts", label: "CNC parçalar" },
+    { href: "/wiring-harnesses", label: "Kablaj ve kablo demeti" },
   ];
   copy.chrome.company = [
     { href: "/industries", label: "Sektörler" },
@@ -843,19 +915,20 @@ function turkish(): Copy {
   };
   copy.home = {
     ...copy.home,
-    title: "Özel sac parçalar ve muhafazalar",
-    eyebrow: "SAC · MUHAFAZA · CNC",
+    title: "Özel sac, muhafaza, CNC ve kablaj",
+    eyebrow: "SAC · MUHAFAZA · CNC · KABLAJ",
     h1: "Çizimi yükle. Teklif 2 iş gününde.",
-    lede: "Lazer kesim, büküm, kaynaklı muhafaza ve CNC. DXF, DWG, STEP veya PDF gönderin. Gönderimde ülke sınırı yok.",
+    lede: "Lazer kesim, büküm, kaynaklı muhafaza, CNC ve kablaj. DXF, DWG, STEP, PDF veya kablo demeti çizimi gönderin. Gönderimde ülke sınırı yok.",
     trust: "Teklif 2 iş gününde. Her teklifte üretilebilirlik notu. Gönderimde ülke sınırı yok.",
     processTitle: "Dosyadan parçaya",
     processText: "Çizimi yükleyin. Teklif 2 iş günü içinde gelir. Üretim termini o 2 iş gününün içinde değil, teklifte yazılır.",
     productsTitle: "Ne üretiyoruz",
-    productsText: "Sac, kaynaklı montaj ve onlarla birlikte giden CNC parçalar. Kalite, yüzey ve tolerans çiziminizden gelir ve teklifte doğrulanır.",
+    productsText: "Sanayi, altyapı ve savunma programları için metal imalat ve kablaj. Kalite, yüzey ve üretim kuralları çiziminizden gelir ve teklifte doğrulanır.",
     families: [
-      { title: "Sac", text: "Lazerle kesilmiş açınımlar ve abkant parçaları: kapak, braket, takviye ve şasi. Kalınlık ve büküm yönü çizimden gelir.", href: "/sheet-metal", link: "Lazer kesim ve büküm", table: "tolerance", imageAlt: "Sac lazer kesimi" },
-      { title: "Muhafazalar ve kaynaklı montajlar", text: "Kaynaklı kutu, çerçeve, koruyucu ve dolap. Toz boya gerekiyorsa RAL’i ve boyasız kalacak yüzeyleri yazın.", href: "/enclosures", link: "Muhafazalar ve toz boya", table: "finish", imageAlt: "Metal montajın toz boya kabininde kaplanması" },
-      { title: "CNC işleme", text: "Tek prototipten tekrarlı partiye freze ve torna. Diş, geçme ve önemli yüzeyler çizimde olsun.", href: "/cnc-parts", link: "CNC işleme", table: "cnc", imageAlt: "Metal bloğu frezeleyen CNC" },
+      { title: "Sac", text: "Lazerle kesilmiş açınımlar ve abkant parçaları: kapak, braket, takviye ve şasi. Kalınlık ve büküm yönü çizimden gelir.", href: "/sheet-metal", link: "Lazer kesim ve büküm", image: "sheet", imageAlt: "Sac lazer kesimi" },
+      { title: "Muhafazalar ve kaynaklı montajlar", text: "Kaynaklı kutu, çerçeve, koruyucu ve dolap. Toz boya gerekiyorsa RAL’i ve boyasız kalacak yüzeyleri yazın.", href: "/enclosures", link: "Muhafazalar ve toz boya", image: "enclosure", imageAlt: "Metal montajın toz boya kabininde kaplanması" },
+      { title: "CNC işleme", text: "Tek prototipten tekrarlı partiye freze ve torna. Diş, geçme ve önemli yüzeyler çizimde olsun.", href: "/cnc-parts", link: "CNC işleme", image: "cnc", imageAlt: "Metal bloğu frezeleyen CNC" },
+      { title: "Kablaj ve kablo demeti", text: "Tek parçadan seriye kablo demeti ve kablaj. Sanayi, araç, altyapı ve savunma programları için çiziminize göre üretilir.", href: "/wiring-harnesses", link: "Kablaj üretimi", image: "wiring", imageAlt: "Çok pinli konnektörlü üretilmiş kablo demeti", sectors: ["Savunma", "Sanayi", "Araçlar", "Altyapı"] },
     ],
     cuttingAlt: "İşlenmiş metal parçalar",
     photoNote: "Örnek fotoğraflar. Bunlar bir Corivo siparişinin parçaları değildir.",
@@ -908,8 +981,8 @@ function turkish(): Copy {
     lede: "Corivo’nun ne tedarik ettiği, parçaların kimler için olduğu, nerede üretildiği; ardından biçimler, adet, süre, teslim koşulları, ödeme, gizlilik ve çizime uymayan parçalar.",
     crumb: "SSS",
     items: [
-      { question: "Corivo ne tedarik eder?", answer: "Corivo özel sac parçalar, kaynaklı muhafazalar ve CNC parçalar tedarik eder. Eksiksiz bir talep 2 iş günü içinde teklif alır. Teklifte fiyat, üretim termini ve üretilebilirlik notu vardır. Gönderimde ülke sınırı yoktur." },
-      { question: "Parçalar kimler içindir?", answer: "Üreticiler içindir. Tipik alıcılar makine ve ekipman üreticileri, metal dolap veya gövde ihtiyacı olan firmalar ve HVAC ekipmanı üreticileridir. Hepsi için aynı teklif yolu kullanılır. Ülke sınırı yoktur." },
+      { question: "Corivo ne tedarik eder?", answer: "Corivo özel sac parçalar, kaynaklı muhafazalar, CNC parçalar ve kablaj tedarik eder. Eksiksiz bir talep 2 iş günü içinde teklif alır. Teklifte fiyat, üretim termini ve üretilebilirlik notu vardır. Gönderimde ülke sınırı yoktur." },
+      { question: "Parçalar kimler içindir?", answer: "Üreticiler içindir. Tipik alıcılar makine ve ekipman üreticileri, metal dolap veya gövde ihtiyacı olan firmalar, HVAC ekipmanı üreticileri ve sanayi, araç, altyapı veya savunma ekipmanı için kablaj isteyen programlardır. Hepsi için aynı teklif yolu kullanılır. Ülke sınırı yoktur." },
       { question: "Nereye gönderiyorsunuz?", answer: "Dünyanın her yerine gönderiyoruz. Teslimat EXW, FCA veya DAP’tır; teklifte hangi Incoterm yazılıysa o geçerlidir." },
       { question: "Hangi dosya biçimlerini kabul ediyorsunuz?", answer: "DXF, DWG, STEP (.stp dahil) ve PDF kabul ederiz. En fazla 8 dosya ekleyebilirsiniz ve her dosya 20 MB’a kadar olabilir. Tek başına PDF yerine DXF veya STEP daha güvenilirdir. Üretim çiziminden önce NDA istiyorsanız bunu söyleyen tek sayfalık bir PDF ekleyin ve notlara yazın. NDA göndeririz." },
       { question: "Asgari sipariş adedi nedir?", answer: "Her parça için tek bir asgari adet yayımlamayız. Teklif, üretebileceğimiz adedi ve daha küçük ya da daha büyük bir partinin fiyatı değiştirip değiştirmediğini yazar. Tahmini yıllık adedi de yazın ki fiyat yalnızca ilk partiye değil, tekrara da baksın." },
@@ -924,23 +997,24 @@ function turkish(): Copy {
   };
   copy.industries = {
     title: "Sektörler",
-    description: "Özel sac, muhafaza ve CNC parçalar. Makine ve ekipman üreticileri, dolap ve gövde işleri ve HVAC firmaları dahildir. Gönderimde ülke sınırı yoktur.",
+    description: "Özel sac, muhafaza, CNC ve kablaj. Makine ve ekipman üreticileri, dolap ve gövde işleri, HVAC ve savunma programları dahildir. Gönderimde ülke sınırı yoktur.",
     kicker: "SEKTÖRLER",
     heading: "Parçalar kimler içindir",
     lede: "Aşağıdaki gruplar sık görülen kullanımlardır, kapalı bir liste değildir ve ülke sınırı yoktur. Teklif yolu aynıdır: çizim veya tarif, yıllık adet ve 2 iş günü içinde yanıt.",
     crumb: "Sektörler",
     items: [
       { id: "machine-builders", title: "Makine ve ekipman üreticileri", lede: "Makine ve endüstriyel ekipman için koruyucular, çerçeveler, kapaklar ve kaynaklı şaseler.", parts: ["Sac koruyucular ve kapaklar", "Makine çerçeveleri ve kaynaklı şaseler", "Braketler ve montaj plakaları", "Makineye civatalanan dolaplar"], send: "Üretilmesini istediğiniz parça çizimlerini gönderin. Montajı yalnızca kaynak, menteşe veya oturmayı anlatıyorsa ekleyin. Kaliteyi ve yıllık adedi yazın.", href: "/sheet-metal", linkLabel: "Sac" },
-      { id: "panel-builders", title: "Dolaplar ve gövdeler", lede: "Metal dolaplar, kontrol gövdeleri, kapaklar ve montaj plakaları. Elektrik ticaretinde bu alıcıya çoğu zaman pano üreticisi denir. Corivo içindeki kablolamayı değil, metal muhafazayı tedarik eder.", parts: ["Kaynaklı kutular ve dolaplar", "Kapaklar ve montaj plakaları", "Rakor plakaları ve DXF kesimleri", "Toz boyalı gövdeler"], send: "Kesimleri DXF’e koyun. Kutu boyanacaksa RAL’i yazın ve hangi yüzeylerin veya dişlerin boyasız kalacağını söyleyin. Kutu kaynaklıysa STEP dosyası yardımcı olur.", href: "/enclosures", linkLabel: "Muhafazalar" },
+      { id: "panel-builders", title: "Dolaplar ve gövdeler", lede: "Metal dolaplar, kontrol gövdeleri, kapaklar ve montaj plakaları. Elektrik ticaretinde bu alıcıya çoğu zaman pano üreticisi denir. Corivo metal muhafazayı ve istediğinizde ona giden kablajı tedarik edebilir.", parts: ["Kaynaklı kutular ve dolaplar", "Kapaklar ve montaj plakaları", "Rakor plakaları ve DXF kesimleri", "Toz boyalı gövdeler"], send: "Kesimleri DXF’e koyun. Kutu boyanacaksa RAL’i yazın ve hangi yüzeylerin veya dişlerin boyasız kalacağını söyleyin. Kutu kaynaklıysa STEP dosyası yardımcı olur.", href: "/enclosures", linkLabel: "Muhafazalar" },
       { id: "hvac", title: "HVAC ekipmanı", lede: "Isıtma, havalandırma ve hava işleme ekipmanı için gövdeler, kanal parçaları, erişim kapakları ve braketler. Galvanizli sac, paslanmaz veya alüminyum.", parts: ["Ekipman gövdeleri", "Kanal parçaları ve geçişler", "Erişim kapakları", "Galvanizli veya paslanmaz braketler"], send: "Kaliteyi değiştiren bir ortam varsa yazın. Galvanizli sacta belirli bir kaplama sınıfı gerekiyorsa adını belirtin.", href: "/sheet-metal", linkLabel: "Sac" },
+      { id: "defense", title: "Savunma ve güvenlik", lede: "Kara sistemleri, barınaklar ve ekipman rafları için muhafaza, işlenmiş parça ve kablaj. Üretim kuralları çiziminizden gelir; adlı standartlar ve belge paketleri talep ettiğinizde teklifte doğrulanır.", parts: ["Kaynaklı gövdeler ve raflar", "CNC braketler ve montajlar", "Kablaj ve kablo demeti", "Toz boyalı dolaplar"], send: "Mekanik çizimi veya kablaj diyagramını, sabitse malzeme listesini, adedi ve teklifte görünmesi gereken standart veya testi gönderin. Teklifte yazılmadıkça bir sertifikanın dahil olduğunu varsaymayın.", href: "/wiring-harnesses", linkLabel: "Kablaj" },
     ],
   };
   copy.about = {
     title: "Hakkında",
-    description: "Corivo, özel sac parçalar, muhafazalar ve CNC parçalar üretir. Gönderimde ülke sınırı yoktur.",
+    description: "Corivo, özel sac parçalar, muhafazalar, CNC parçalar ve kablaj üretir. Gönderimde ülke sınırı yoktur.",
     kicker: "HAKKINDA",
     heading: "Corivo hakkında",
-    lede: "Corivo, özel sac parçalar, muhafazalar ve CNC parçalar üretir. Alıcılar makine ve ekipman üreticileri, metal dolap veya gövde ihtiyacı olan firmalar ve HVAC firmalarıdır. Ülke sınırı yoktur.",
+    lede: "Corivo, özel sac parçalar, muhafazalar, CNC parçalar ve kablaj üretir. Alıcılar makine ve ekipman üreticileri, metal dolap veya gövde ihtiyacı olan firmalar, HVAC firmaları ve savunma programlarıdır. Ülke sınırı yoktur.",
     crumb: "Hakkında",
     paragraphs: [
       "İlk çizimden sonraki partilere kadar tek bir kişiyle çalışırsınız. Bu site İngilizce, Almanca ve Türkçedir.",
@@ -993,7 +1067,7 @@ function turkish(): Copy {
     coatTitle: "Toz boya",
     coat: [
       "RAL rengini ve yüzeyin düz mü dokulu mu olduğunu yazın. Maskelenmesi gereken dişleri, topraklama noktalarını ve birleşen yüzeyleri işaretleyin. Boya kalınlığı bu seçimler bilindikten sonra teklifte doğrulanır. Bir fotoğraftan tahmin edilmez.",
-      "Sac için kullanılan kaliteler burada da geçerlidir. Varsayılan liste paslanmaz, galvanizli, siyah sac ve alüminyum 5052’dir.",
+      "Altlık kalitesini forma sacdaki gibi yazın — paslanmaz, galvanizli, siyah sac, alüminyum veya başka bir alaşım. Teklif neyin dahil olduğunu doğrular.",
     ],
     arrivesTitle: "Mallarla birlikte ne gelir",
     arrives: [
@@ -1022,12 +1096,58 @@ function turkish(): Copy {
     withMiddle: "veya bir",
     withAfter: " ile aynı sevkiyatta gidebilir. Tek sevkiyat olacaksa notlarda belirtin.",
     gradesTitle: "Kaliteler",
-    grades: "Teklif formu DC01, S235JR, galvanizli sac, 304, 316 ve alüminyum 5052 fiyatlar. Tornalanmış bir parça başka bir kalite gerektiriyorsa notlarda yazın. Teklif, o kalitenin dahil olup olmadığını doğrular.",
+    grades: "Teklif formuna kaliteyi serbest yazın — örneğin DC01, S235JR, 304, 316, AW-5052, AW-6082, bakır veya pirinç. Torna parçası başka bir kalite gerektiriyorsa oraya veya notlara yazın. Teklif, o kalitenin dahil olup olmadığını doğrular.",
     scopeTitle: "Kapasite",
     scope: [
       "Parça, partner atölyelerimizin kapasitesinin dışındaysa bunu teklif süresi içinde söyleriz.",
       "Freze ve torna çizime göredir. Karmaşık çok eksenli, sertifikalı havacılık veya çok dar toleranslı parçalar duruma göre tekliflenir ya da reddedilir.",
     ],
+  };
+  copy.wiring = {
+    title: "Kablaj ve kablo demeti",
+    description:
+      "Sanayi, araç, altyapı ve savunma programları için özel kablaj ve kablo demeti. Küçük prototip ve daha büyük seriler. Çiziminizden 2 iş günü içinde teklif.",
+    kicker: "KABLAJ",
+    heading: "Kablaj ve kablo demeti",
+    lede: "Çiziminize göre üretilen kablo demeti ve kablaj — tek prototipten tekrarlı seriye. Teklif, üretim başlamadan önce üretim kurallarını, malzemeyi ve termini doğrular.",
+    crumb: "Kablaj",
+    coversTitle: "Bu sayfa neleri kapsar",
+    covers: [
+      "Noktadan noktaya demetler, dallı kablaj, pano jumper’ları ve çiziminizde adlandırılan konnektör, etiket ve koruyucu kılıflı kablo montajları.",
+      "Küçük tek seferlik işler ve daha büyük seriler aynı teklif yolunu kullanır. Adet ve yıllık hacim talebe yazılsın ki fiyat hem ilk partiyi hem tekrarı yansıtsın.",
+    ],
+    sectorsTitle: "Hangi sektörler için kablaj",
+    sectors: [
+      {
+        title: "Savunma ve güvenlik platformları",
+        text: "Kara sistemleri, barınaklar ve ekipman rafları için kablaj; üretim kurallarını çiziminiz ve paket listesi belirler. Programın istediği standart, test ve belgeler talep ettiğinizde teklifte adlandırılır — bu sayfada uydurulmaz.",
+      },
+      {
+        title: "Sanayi makineleri ve panolar",
+        text: "Makine demetleri, kontrol dolabı jumper’ları ve sensör hatları. İsterseniz sac koruyucu veya muhafaza ile aynı sevkiyatta gider.",
+      },
+      {
+        title: "Araçlar ve mobil ekipman",
+        text: "Endüstriyel araçlar, mobil tesis ve hareket eden ekipman için güç ve sinyal demetleri. Ortamı ve konnektör serisini çizimde yazın.",
+      },
+      {
+        title: "Altyapı ve enerji",
+        text: "Enerji, demiryolu yakını ve altyapı dolapları için pano ve saha kablajı; malzeme listesi çiziminizde olduğunda.",
+      },
+    ],
+    scaleTitle: "Prototipten seriye",
+    scale: [
+      "Prototip ve ilk numune: oturma kontrolü, ilk sistemler ve tasarım kilidi için kısa partiler.",
+      "Seri ve tekrar kitleri: partiler arasında aynı kablaj kimliği; teklif talebinde adet ve tahmini yıllık hacim.",
+    ],
+    sendTitle: "Ne göndermelisiniz",
+    send: [
+      "Kablaj çizimi veya bağlantı diyagramı (PDF) ve konnektör ile kablo tipleri sabitse malzeme listesi.",
+      "Konnektör serisi, kablo kesiti veya tipi, etiket kuralları ve kullanılması gereken ekranlama veya kılıf.",
+      "Bu siparişin adedi ve tahmini yıllık adet.",
+      "Teklifte görünmesi gereken test, markalama veya paketleme kuralı. Bir standart veya sertifika gerekiyorsa notlara yazın; teklif dahil olup olmadığını doğrular veya reddeder.",
+    ],
+    note: "Corivo bu sitede sabit bir askeri veya havacılık sertifika listesi yayımlamaz. Programınız adlı bir standart, test veya belge paketi istiyorsa talebe yazın. Teklif neyin dahil olduğunu belirtir.",
   };
   copy.quotePage = {
     title: "Teklif iste",
@@ -1069,9 +1189,10 @@ function turkish(): Copy {
     description: "Corivo’nun teklif taleplerini, çizimleri, analiz çerezlerini ve talep gönderenlerin haklarını nasıl ele aldığı.",
     kicker: "YASAL",
     heading: "Gizlilik",
-    lede: "Bu sayfa teklif formunun ne topladığını, neden tutulduğunu ve başka kimlerin işlediğini anlatır. Son güncelleme 24 Kasım 2026.",
+    lede: "Bu sayfa teklif formunun ne topladığını, neden tutulduğunu ve çizimlerin nasıl ele alındığını anlatır. Son güncelleme 24 Kasım 2026.",
     crumb: "Gizlilik",
     updated: "Son güncelleme",
+    updatedOn: "24 Kasım 2026",
     who: "Sorumlu kim",
     controller: "bu site üzerinden gönderilen taleplerin veri sorumlusudur.",
     emailLead: "Gizlilik talepleri şu adrese gider:",
@@ -1088,16 +1209,12 @@ function turkish(): Copy {
     why: "Talebi teklif hazırlamak için, sipariş olursa parçaları üretip sevk etmek ve sonraki bir partiyi veya şikayeti ele almak için kullanırız. Bu, bir sözleşmeye yönelik adımlardır. IP özeti, formu kullanılabilir tutmak için meşru menfaattir. Analiz, kabul ederseniz rızaya dayanır. Analizi reddedip yine de teklif talebi gönderebilirsiniz.",
     howLongTitle: "Ne kadar süre",
     howLong: "Talep kayıtları ve çizimler teklif verebilmek, üretebilmek ve bir teklif referansına dönebilmek için tutulur. Siparişe dönüşmeyen bir talebin silinmesini isteyebilirsiniz. Siparişe dönüşen kayıtlar, siparişin, faturanın ve parçalarla ilgili bir şikayetin gerektirdiği süre boyunca tutulur.",
-    processorsTitle: "Başka kim işler",
-    processorsLead: "Talep verisini satmayız. Siteyi çalıştırmak için şu sağlayıcılar işler:",
-    supabase: "Supabase talep satırını ve özel çizim alanını saklar. Bkz.",
-    resend: "Resend bize bildirimi, size alındı yazısını gönderir. Bkz.",
-    host: "Cloudflare siteyi barındırır. Bkz.",
-    google: "Google Tag Manager her sayfada durur. Ölçüm, analizi kabul edene kadar kapalıdır. Bkz.",
-    policy: "gizlilik politikası",
-    region: "Bölge, o projelerde ayarlanan bölgedir. Bulunduğunuz ülkenin dışına aktarım, onların koşullarında anlatılır. Çizimler herkese açık bir sayfada yayımlanmaz. İç bildirimdeki indirme bağlantıları yedi gün sonra sona erer.",
+    storageTitle: "Nasıl saklarız",
+    storage:
+      "Talep verisini satmayız. Talep ayrıntıları ve çizimler yalnızca teklifi hazırlamak ve sipariş olursa parçaları üretmek için kullanılan özel bir sistemde tutulur. Çizimler herkese açık bir sayfada yayımlanmaz. Kullanıldığında iç indirme bağlantıları yedi gün sonra sona erer.",
     cookiesTitle: "Çerezler ve tarayıcıda saklama",
-    cookies: "Teklif formu bir analiz çerezi koymaz. Google Tag Manager her sayfadadır, böylece etiket bulunabilir. Analiz deposu kabul edene kadar kapalıdır. Seçim, corivo-consent anahtarıyla yerel depoda tutulur. UTM parametreleri ve dış yönlendiren, önce başka bir sayfaya geçseniz de forma eklenebilsin diye oturum deposunda tutulur. Teşekkür sayfası teklif referansını oturum deposundan okur.",
+    cookies:
+      "Teklif formu bir analiz çerezi koymaz. İsteğe bağlı analiz, kabul edene kadar kapalıdır. Seçim, corivo-consent anahtarıyla yerel depoda tutulur. UTM parametreleri ve dış yönlendiren, önce başka bir sayfaya geçseniz de forma eklenebilsin diye oturum deposunda tutulur. Teşekkür sayfası teklif referansını oturum deposundan okur.",
     analyticsOff: "Bu sitede analiz açık değil, bu yüzden analiz çerezi konmaz.",
     choice: "Şu anki seçim",
     choiceUnset: "seçilmedi",
@@ -1131,15 +1248,19 @@ function turkish(): Copy {
   };
   copy.tables = {
     material: {
-      caption: "TEKLİF VERDİĞİMİZ KALİTELER",
+      caption: "SIK KALİTELER (FORMA SERBEST YAZIN)",
       columns: ["Kalite", "Standart", "Biçim", "Talep için not"],
       rows: [
         ["DC01", "EN 10130", "Soğuk haddelenmiş sac", "Kalınlığı milimetre olarak yazın."],
-        ["S235JR", "EN 10025-2", "Yapı çeliği", "Çerçeveler, şaseler ve daha kalın plaka için kullanılır."],
-        ["Galvanizli", "EN 10346", "Çinko kaplı sac", "Belirli bir kaplama gerekiyorsa adını yazın, örneğin Z275."],
-        ["304 / 1.4301", "EN 10088", "Paslanmaz sac", "Ortamı notlarda tarif edin."],
-        ["316 / 1.4401", "EN 10088", "Paslanmaz sac", "304 doğru korozyon seçimi değilse kullanılır."],
-        ["AW-5052", "EN 485", "Alüminyum sac", "Bir temper gerekiyorsa yazın. Aksi halde teklifte doğrularız."],
+        ["S235JR / S355JR", "EN 10025-2", "Yapı çeliği / plaka", "Çerçeve, şasi ve daha kalın plaka."],
+        ["Galvanizli", "EN 10346", "Çinko kaplı sac", "Gerekiyorsa kaplamayı yazın, örneğin Z275."],
+        ["304 / 1.4301", "EN 10088", "Paslanmaz sac veya çubuk", "Ortamı notlarda tarif edin."],
+        ["316 / 1.4401", "EN 10088", "Paslanmaz sac veya çubuk", "304 doğru korozyon seçimi değilse."],
+        ["430 / 1.4016", "EN 10088", "Ferritik paslanmaz", "Çoğu zaman cihaz ve trim parçaları için."],
+        ["AW-5052 / AW-5754", "EN 485", "Alüminyum sac", "Temper gerekiyorsa yazın; yoksa teklifte doğrulanır."],
+        ["AW-6082", "EN 755", "Alüminyum çubuk / plaka", "CNC freze ve torna için sık kullanılır."],
+        ["Bakır / pirinç", "—", "Sac, çubuk veya şerit", "Alaşımı biliyorsanız forma yazın."],
+        ["Kablo / iletken", "Çizime göre", "Kablaj ve montaj", "İletken, yalıtım ve konnektör serisini yazın."],
       ],
     },
     tolerance: {
@@ -1178,7 +1299,7 @@ function turkish(): Copy {
       caption: "FORMUN İSTEDİKLERİ",
       columns: ["Alan", "Birim", "Neden sorarız"],
       rows: [
-        ["Malzeme", "Listedeki kalite", "Teklif doğru sacı veya çubuğu fiyatlasın diye"],
+        ["Malzeme", "Serbest metin (kalite, alaşım veya kablo tipi)", "Teklif doğru stoğu fiyatlasın diye"],
         ["Kalınlık", "Milimetre, isteğe bağlı", "Biliyorsanız kalınlık bir PDF’ten tahmin edilmesin diye"],
         ["Adet", "Bu siparişteki parça", "Parti, parti olarak fiyatlanabilsin diye"],
         ["Tahmini yıllık adet", "On iki aydaki parça veya henüz bilinmiyor", "Tekrar fiyatı düşünülebilsin diye"],
@@ -1219,8 +1340,9 @@ function turkish(): Copy {
     notesHint: "Çizim yoksa parçayı tarif edin. RAL, donanım, kaynak notu veya NDA talebini buraya yazın.",
     email: "İş e-postası",
     material: "Malzeme",
-    materialHint: "Ana kalite; diğerlerini notlara yazın.",
-    materialPlaceholder: "Bir malzeme seçin",
+    materialHint: "Kalite, alaşım veya kablo tipini yazın. Aşağıdaki örnekler alanı doldurur; istediğiniz gibi düzenleyin. Karışık malzemeleri notlara yazın.",
+    materialPlaceholder: "örn. DC01 2 mm, paslanmaz 316, AW-6082 veya FLRY 0,75 mm²",
+    materialExamples: ["DC01", "S235JR", "Galvanizli Z275", "Paslanmaz 304", "Paslanmaz 316", "AW-5052", "AW-6082", "Bakır", "Pirinç", "Kablo demeti"],
     quantity: "Adet (bu sipariş)",
     quantityHint: "Bu partideki parça sayısı.",
     annual: "Tahmini yıllık adet",
@@ -1258,14 +1380,6 @@ function turkish(): Copy {
     removed: "Dosya kaldırıldı.",
     inboxLater: "Teklif kutusu henüz ayarlı değil. Daha sonra tekrar deneyin.",
     inboxEmail: "Teklif kutusu henüz ayarlı değil. Çiziminizi şu adrese gönderin:",
-    materials: {
-      DC01: "DC01 soğuk haddelenmiş sac",
-      S235JR: "S235JR",
-      galvanized: "Galvanizli sac",
-      "304": "Paslanmaz 304",
-      "316": "Paslanmaz 316",
-      "aluminium-5052": "Alüminyum 5052",
-    },
     countries: countriesTr,
   };
   return copy;

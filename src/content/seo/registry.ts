@@ -108,6 +108,11 @@ const staticHubs: Record<string, Record<Locale, { title: string; description: st
     de: { title: "Gehäuse", description: "Schweißkästen und Pulverbeschichtung." },
     tr: { title: "Muhafazalar", description: "Kaynaklı kutu ve toz boya." },
   },
+  "/wiring-harnesses": {
+    en: { title: "Wiring harnesses", description: "Cable assemblies for industrial and defense programs." },
+    de: { title: "Kabelbäume", description: "Kabelkonfektion für Industrie und Verteidigung." },
+    tr: { title: "Kablaj", description: "Sanayi ve savunma programları için kablo demeti." },
+  },
   "/request-a-quote": {
     en: { title: "Request a quote", description: "Send drawings for a 2-business-day reply." },
     de: { title: "Angebot anfragen", description: "Zeichnung senden — Antwort in 2 Werktagen." },

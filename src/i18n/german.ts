@@ -24,8 +24,8 @@ const countriesDe: Record<string, string> = {
 
 export function applyGerman(copy: Copy): void {
   copy.description =
-    "Blechteile, geschweißte Gehäuse und CNC-Teile. Zeichnung hochladen. Angebot in 2 Werktagen, mit Preis, Lieferzeit und Fertigungshinweis. Wir liefern weltweit.";
-  copy.ogTitle = "Corivo — Blechteile und Gehäuse";
+    "Blechteile, geschweißte Gehäuse, CNC-Teile und Kabelbäume. Zeichnung hochladen. Angebot in 2 Werktagen, mit Preis, Lieferzeit und Fertigungshinweis. Wir liefern weltweit.";
+  copy.ogTitle = "Corivo — Blech, Gehäuse, CNC und Kabelbäume";
   copy.date = "21. November 2026";
   copy.notPublished = "Noch nicht veröffentlicht";
   copy.chrome.skip = "Zum Inhalt";
@@ -40,14 +40,15 @@ export function applyGerman(copy: Copy): void {
     { href: "/sheet-metal", label: "Blech" },
     { href: "/enclosures", label: "Gehäuse" },
     { href: "/cnc-parts", label: "CNC-Teile" },
+    { href: "/wiring-harnesses", label: "Kabelbäume" },
     { href: "/industries", label: "Branchen" },
     { href: "/how-it-works", label: "Ablauf" },
-    { href: "/faq", label: "FAQ" },
   ];
   copy.chrome.products = [
     { href: "/sheet-metal", label: "Blech" },
     { href: "/enclosures", label: "Gehäuse und Schweißbaugruppen" },
     { href: "/cnc-parts", label: "CNC-Bearbeitung" },
+    { href: "/wiring-harnesses", label: "Kabelbäume und Konfektion" },
   ];
   copy.chrome.company = [
     { href: "/industries", label: "Branchen" },
@@ -70,19 +71,20 @@ export function applyGerman(copy: Copy): void {
   };
   copy.home = {
     ...copy.home,
-    title: "Blechteile und Gehäuse nach Zeichnung",
-    eyebrow: "BLECH · GEHÄUSE · CNC",
+    title: "Blech, Gehäuse, CNC und Kabelbäume nach Zeichnung",
+    eyebrow: "BLECH · GEHÄUSE · CNC · KABEL",
     h1: "Zeichnung hochladen. Angebot in 2 Werktagen.",
-    lede: "Laserschneiden, Kanten, geschweißte Gehäuse und CNC-Teile. Senden Sie DXF, DWG, STEP oder PDF. Wir liefern weltweit.",
+    lede: "Laserschneiden, Kanten, geschweißte Gehäuse, CNC-Teile und Kabelbäume. Senden Sie DXF, DWG, STEP, PDF oder eine Kabelbaumzeichnung. Wir liefern weltweit.",
     trust: "Angebot in 2 Werktagen. Fertigungshinweis bei jedem Angebot. Wir liefern weltweit.",
     processTitle: "Von der Datei zum fertigen Teil",
     processText: "Laden Sie die Zeichnung hoch. Das Angebot kommt innerhalb von 2 Werktagen. Die Fertigungszeit steht im Angebot, nicht in diesen 2 Werktagen.",
     productsTitle: "Was wir fertigen",
-    productsText: "Blech, Schweißbaugruppen und CNC-Teile. Werkstoff, Oberfläche und Toleranz kommen aus Ihrer Zeichnung und werden im Angebot bestätigt.",
+    productsText: "Metallfertigung und Kabelkonfektion für Industrie, Infrastruktur und Verteidigungsprogramme. Werkstoff, Oberfläche und Aufbau kommen aus Ihrer Zeichnung und werden im Angebot bestätigt.",
     families: [
-      { title: "Blech", text: "Lasergeschnittene Platinen und Kantteile: Abdeckungen, Winkel, Knotenbleche und Chassis. Dicke und Biegerichtung stehen in der Zeichnung.", href: "/sheet-metal", link: "Laserschneiden und Kanten", table: "tolerance", imageAlt: "Laserschneiden von Blech" },
-      { title: "Gehäuse und Schweißbaugruppen", text: "Geschweißte Kästen, Rahmen, Schutzverkleidungen und Schränke. Nennen Sie RAL und die Flächen, die blank bleiben müssen, wenn Sie Pulver brauchen.", href: "/enclosures", link: "Gehäuse und Pulverbeschichtung", table: "finish", imageAlt: "Pulverbeschichtung einer Metallbaugruppe in einer Lackierkabine" },
-      { title: "CNC-Bearbeitung", text: "Gefräste und gedrehte Teile, vom Einzelprototyp bis zur Wiederholserie. Gewinde, Passungen und die maßgeblichen Flächen gehören auf die Zeichnung.", href: "/cnc-parts", link: "CNC-Bearbeitung", table: "cnc", imageAlt: "CNC-Fräsen eines Metallblocks" },
+      { title: "Blech", text: "Lasergeschnittene Platinen und Kantteile: Abdeckungen, Winkel, Knotenbleche und Chassis. Dicke und Biegerichtung stehen in der Zeichnung.", href: "/sheet-metal", link: "Laserschneiden und Kanten", image: "sheet", imageAlt: "Laserschneiden von Blech" },
+      { title: "Gehäuse und Schweißbaugruppen", text: "Geschweißte Kästen, Rahmen, Schutzverkleidungen und Schränke. Nennen Sie RAL und die Flächen, die blank bleiben müssen, wenn Sie Pulver brauchen.", href: "/enclosures", link: "Gehäuse und Pulverbeschichtung", image: "enclosure", imageAlt: "Pulverbeschichtung einer Metallbaugruppe in einer Lackierkabine" },
+      { title: "CNC-Bearbeitung", text: "Gefräste und gedrehte Teile, vom Einzelprototyp bis zur Wiederholserie. Gewinde, Passungen und die maßgeblichen Flächen gehören auf die Zeichnung.", href: "/cnc-parts", link: "CNC-Bearbeitung", image: "cnc", imageAlt: "CNC-Fräsen eines Metallblocks" },
+      { title: "Kabelbäume und Konfektion", text: "Kabelbäume und Konfektion vom Einzelstück bis zur Serie. Nach Zeichnung für Industrie, Fahrzeuge, Infrastruktur und Verteidigung.", href: "/wiring-harnesses", link: "Kabelkonfektion", image: "wiring", imageAlt: "Gefertigter Kabelbaum mit Mehrpolsteckern", sectors: ["Verteidigung", "Industrie", "Fahrzeuge", "Infrastruktur"] },
     ],
     cuttingAlt: "Bearbeitete Metallteile",
     photoNote: "Beispielfotos. Das sind keine Teile aus einem Corivo-Auftrag.",
@@ -135,7 +137,7 @@ export function applyGerman(copy: Copy): void {
     lede: "Was Corivo liefert, für wen die Teile sind und wohin wir liefern. Danach Formate, Menge, Zeit, Lieferbedingungen, Zahlung, Vertraulichkeit und Teile, die nicht zur Zeichnung passen.",
     crumb: "FAQ",
     items: [
-      { question: "Was liefert Corivo?", answer: "Corivo liefert Blechteile, geschweißte Gehäuse und CNC-Teile. Eine vollständige Anfrage erhält innerhalb von 2 Werktagen ein Angebot. Das Angebot enthält einen Preis, eine Fertigungszeit und einen Fertigungshinweis. Wir liefern weltweit." },
+      { question: "Was liefert Corivo?", answer: "Corivo liefert Blechteile, geschweißte Gehäuse, CNC-Teile und Kabelbäume. Eine vollständige Anfrage erhält innerhalb von 2 Werktagen ein Angebot. Das Angebot enthält einen Preis, eine Fertigungszeit und einen Fertigungshinweis. Wir liefern weltweit." },
       { question: "Für wen sind die Teile?", answer: "Für Hersteller. Typische Käufer sind Maschinen- und Anlagenbauer, Firmen mit Bedarf an Metallschränken oder Gehäusen und Hersteller von HLK-Geräten. Der Angebotsweg ist derselbe. Es gibt keine Ländergrenze." },
       { question: "Wohin liefern Sie?", answer: "Wir liefern weltweit. Die Lieferung ist EXW, FCA oder DAP, je nachdem welcher Incoterm auf dem Angebot steht." },
       { question: "Welche Dateiformate nehmen Sie an?", answer: "Wir nehmen DXF, DWG, STEP (einschließlich .stp) und PDF an. Sie können bis zu 8 Dateien anhängen, jede bis 20 MB. Eine DXF- oder STEP-Datei ist verlässlicher als ein PDF allein. Wenn Sie vor der Fertigungszeichnung eine NDA brauchen, hängen Sie ein einseitiges PDF an, das das sagt, und schreiben Sie es in die Notizen. Wir senden eine NDA." },
@@ -151,23 +153,24 @@ export function applyGerman(copy: Copy): void {
   };
   copy.industries = {
     title: "Branchen",
-    description: "Blechteile, Gehäuse und CNC-Teile für Maschinen- und Anlagenbau, Schrank- und Gehäusebau und HLK. Wir liefern weltweit.",
+    description: "Blechteile, Gehäuse, CNC-Teile und Kabelbäume für Maschinenbau, Schrankbau, HLK und Verteidigungsprogramme. Wir liefern weltweit.",
     kicker: "BRANCHEN",
     heading: "Für wen die Teile sind",
     lede: "Die Gruppen unten sind häufige Anwendungen, keine geschlossene Liste, und es gibt keine Ländergrenze. Der Angebotsweg ist derselbe: eine Zeichnung oder eine Beschreibung, die Jahresmenge und eine Antwort innerhalb von 2 Werktagen.",
     crumb: "Branchen",
     items: [
       { id: "machine-builders", title: "Maschinen- und Anlagenbauer", lede: "Schutzverkleidungen, Rahmen, Abdeckungen und geschweißte Grundgestelle für Maschinen und Industrieanlagen.", parts: ["Blechverkleidungen und Abdeckungen", "Maschinenrahmen und geschweißte Gestelle", "Winkel und Montageplatten", "Schränke, die an eine Maschine geschraubt werden"], send: "Senden Sie die Teilezeichnungen, die gefertigt werden sollen, und die Baugruppe nur, wenn sie Schweißnähte, Scharniere oder den Zusammenbau erklärt. Nennen Sie Werkstoff und Jahresmenge.", href: "/sheet-metal", linkLabel: "Blech" },
-      { id: "panel-builders", title: "Schränke und Gehäuse", lede: "Metallschränke, Steuergehäuse, Türen und Montageplatten. Im Elektrohandwerk heißt dieser Käufer oft Schaltschrankbauer. Corivo liefert das Metallgehäuse, nicht die Verdrahtung darin.", parts: ["Geschweißte Kästen und Schränke", "Türen und Montageplatten", "Flanschplatten und DXF-Ausschnitte", "Pulverbeschichtete Gehäuse"], send: "Legen Sie die Ausschnitte in die DXF. Wird der Kasten lackiert, nennen Sie den RAL und welche Flächen oder Gewinde blank bleiben. Eine STEP-Datei hilft, wenn der Kasten geschweißt ist.", href: "/enclosures", linkLabel: "Gehäuse" },
+      { id: "panel-builders", title: "Schränke und Gehäuse", lede: "Metallschränke, Steuergehäuse, Türen und Montageplatten. Im Elektrohandwerk heißt dieser Käufer oft Schaltschrankbauer. Corivo liefert das Metallgehäuse und auf Wunsch die zugehörigen Kabelbäume.", parts: ["Geschweißte Kästen und Schränke", "Türen und Montageplatten", "Flanschplatten und DXF-Ausschnitte", "Pulverbeschichtete Gehäuse"], send: "Legen Sie die Ausschnitte in die DXF. Wird der Kasten lackiert, nennen Sie den RAL und welche Flächen oder Gewinde blank bleiben. Eine STEP-Datei hilft, wenn der Kasten geschweißt ist.", href: "/enclosures", linkLabel: "Gehäuse" },
       { id: "hvac", title: "HLK-Geräte", lede: "Gehäuse, Kanalteile, Revisionsdeckel und Winkel für Heizungs-, Lüftungs- und Klimageräte, in verzinktem Stahl, Edelstahl oder Aluminium.", parts: ["Gerätegehäuse", "Kanalstücke und Übergänge", "Revisionsdeckel", "Verzinkte oder Edelstahlwinkel"], send: "Nennen Sie die Umgebung, wenn sie den Werkstoff ändert. Nennen Sie die Auflagenklasse des verzinkten Blechs, wenn eine bestimmte verlangt ist.", href: "/sheet-metal", linkLabel: "Blech" },
+      { id: "defense", title: "Verteidigung und Sicherheit", lede: "Gehäuse, bearbeitete Teile und Kabelbäume für Bodensysteme, Shelter und Geräteracks. Aufbau kommt aus Ihrer Zeichnung; benannte Normen und Dokumentenpakete werden im Angebot bestätigt, wenn Sie danach fragen.", parts: ["Geschweißte Gehäuse und Racks", "CNC-Winkel und Halterungen", "Kabelbäume und Konfektion", "Pulverbeschichtete Schränke"], send: "Senden Sie die mechanische Zeichnung oder den Kabelplan, die Stückliste wenn fest, die Menge und jede Norm oder Prüfung, die im Angebot stehen soll. Gehen Sie nicht davon aus, dass ein Zertifikat enthalten ist, wenn es nicht im Angebot steht.", href: "/wiring-harnesses", linkLabel: "Kabelbäume" },
     ],
   };
   copy.about = {
     title: "Über uns",
-    description: "Corivo ist ein Beschaffungspartner für Blechteile, Gehäuse und CNC-Teile. Wir liefern weltweit.",
+    description: "Corivo ist ein Beschaffungspartner für Blechteile, Gehäuse, CNC-Teile und Kabelbäume. Wir liefern weltweit.",
     kicker: "ÜBER UNS",
     heading: "Über Corivo",
-    lede: "Corivo ist ein Beschaffungspartner für Blechteile, Gehäuse und CNC-Teile. Die Käufer sind Maschinen- und Anlagenbauer, Firmen mit Bedarf an Metallschränken oder Gehäusen und HLK-Firmen. Es gibt keine Ländergrenze.",
+    lede: "Corivo ist ein Beschaffungspartner für Blechteile, Gehäuse, CNC-Teile und Kabelbäume. Die Käufer sind Maschinenbauer, Gehäusefirmen, HLK und Verteidigungsprogramme. Es gibt keine Ländergrenze.",
     crumb: "Über uns",
     paragraphs: [
       "Sie arbeiten von der ersten Zeichnung bis zu späteren Losen mit einem Ansprechpartner. Diese Website gibt es auf Englisch, Deutsch und Türkisch. Die Lieferung ist nicht auf ein Land beschränkt.",
@@ -220,7 +223,7 @@ export function applyGerman(copy: Copy): void {
     coatTitle: "Pulverbeschichtung",
     coat: [
       "Nennen Sie die RAL-Farbe und ob die Oberfläche glatt oder strukturiert ist. Markieren Sie Gewinde, Erdungspunkte und Anlageflächen, die abgeklebt werden müssen. Die Schichtstärke wird im Angebot bestätigt, nachdem diese Angaben bekannt sind. Sie wird nicht von einem Foto geschätzt.",
-      "Es gelten dieselben Werkstoffe wie beim Blech. Edelstahl, verzinkter Stahl, Baustahl und Aluminium 5052 sind die Standardliste.",
+      "Nennen Sie den Grundwerkstoff im Formular wie beim Blech — Edelstahl, verzinkt, Baustahl, Aluminium oder eine andere Legierung. Das Angebot bestätigt, was enthalten ist.",
     ],
     arrivesTitle: "Was mit der Ware ankommt",
     arrives: [
@@ -249,12 +252,58 @@ export function applyGerman(copy: Copy): void {
     withMiddle: "oder einem",
     withAfter: ". Schreiben Sie in die Notizen, wenn beides eine Sendung ist.",
     gradesTitle: "Werkstoffe",
-    grades: "Das Angebotsformular bepreist DC01, S235JR, verzinkten Stahl, 304, 316 und Aluminium 5052. Braucht ein Drehteil einen anderen Werkstoff, nennen Sie ihn in den Notizen. Das Angebot bestätigt, ob dieser Werkstoff enthalten ist.",
+    grades: "Schreiben Sie den Werkstoff im Angebotsformular frei — zum Beispiel DC01, S235JR, 304, 316, AW-5052, AW-6082, Kupfer oder Messing. Braucht ein Drehteil einen anderen Werkstoff, nennen Sie ihn dort oder in den Notizen. Das Angebot bestätigt, ob dieser Werkstoff enthalten ist.",
     scopeTitle: "Möglichkeit",
     scope: [
       "Liegt ein Teil außerhalb der Möglichkeiten unserer Partnerwerkstätten, sagen wir das innerhalb der Angebotsfrist.",
       "Fräsen und Drehen nach Zeichnung. Komplexe mehrachsige Teile, Teile für die zertifizierte Luftfahrt oder Teile mit sehr enger Toleranz werden fallweise angeboten oder abgelehnt.",
     ],
+  };
+  copy.wiring = {
+    title: "Kabelbäume und Kabelkonfektion",
+    description:
+      "Kabelbäume und Konfektion für Industrie, Fahrzeuge, Infrastruktur und Verteidigungsprogramme. Vom Prototyp bis zur Serie. Angebot in 2 Werktagen nach Ihrer Zeichnung.",
+    kicker: "KABEL",
+    heading: "Kabelbäume und Kabelkonfektion",
+    lede: "Kabelbäume und Konfektion nach Ihrer Zeichnung — vom Einzelprototyp bis zur Wiederholserie. Das Angebot bestätigt Aufbau, Werkstoffe und Lieferzeit vor Fertigungsbeginn.",
+    crumb: "Kabelbäume",
+    coversTitle: "Was diese Seite umfasst",
+    covers: [
+      "Punkt-zu-Punkt-Kabelbäume, verzweigte Looms, Schaltschrank-Jumper und Konfektionen mit den Steckern, Kennzeichnungen und Schutzschläuchen aus Ihrer Zeichnung.",
+      "Kleine Einzelstücke und größere Serien nutzen denselben Angebotsweg. Stückzahl und Jahresmenge gehören in die Anfrage, damit der Preis Erstlos und Wiederholung abbildet.",
+    ],
+    sectorsTitle: "Branchen, für die wir konfektionieren",
+    sectors: [
+      {
+        title: "Verteidigungs- und Sicherheitsplattformen",
+        text: "Kabelbäume für Bodensysteme, Shelter und Geräteracks, bei denen Zeichnung und Packliste den Aufbau bestimmen. Normen, Prüfungen und Dokumente, die ein Programm verlangt, stehen im Angebot, wenn Sie danach fragen — sie werden auf dieser Seite nicht erfunden.",
+      },
+      {
+        title: "Industriemaschinen und Schaltschränke",
+        text: "Maschinenlooms, Schaltschrank-Jumper und Sensorleitungen, die auf Wunsch mit Blechschutz oder Gehäuse in einer Sendung gehen.",
+      },
+      {
+        title: "Fahrzeuge und mobile Anlagen",
+        text: "Leistungs- und Signallooms für Industriefahrzeuge, mobile Anlagen und bewegliche Geräte. Umgebung und Steckerserie gehören auf die Zeichnung.",
+      },
+      {
+        title: "Infrastruktur und Energie",
+        text: "Schrank- und Feldverkabelung für Energie, bahnnahe und Infrastruktur-Schränke, wenn die Stückliste auf Ihrer Zeichnung steht.",
+      },
+    ],
+    scaleTitle: "Vom Prototyp zur Serie",
+    scale: [
+      "Prototyp und Erstmuster: kurze Lose für Passung, erste Systeme und Design Freeze.",
+      "Serie und Wiederholkits: dieselbe Kabelbaum-Identität über Lose hinweg, mit Stückzahl und geschätzter Jahresmenge in der Anfrage.",
+    ],
+    sendTitle: "Was Sie senden",
+    send: [
+      "Eine Kabelbaumzeichnung oder einen Schaltplan (PDF) plus Stückliste, wenn Stecker und Leitungstypen feststehen.",
+      "Steckerserie, Querschnitt oder Leitungstyp, Kennzeichnungsregeln und jede Abschirmung oder Schlauchung, die vorgeschrieben ist.",
+      "Stückzahl dieser Bestellung und die geschätzte Jahresmenge.",
+      "Jede Prüf-, Markierungs- oder Verpackungsregel, die im Angebot stehen muss. Wird eine Norm oder ein Zertifikat verlangt, nennen Sie es in den Notizen, damit das Angebot es bestätigen oder ablehnen kann.",
+    ],
+    note: "Corivo veröffentlicht auf dieser Website keine feste Liste militärischer oder luftfahrttechnischer Zertifikate. Braucht Ihr Programm eine benannte Norm, Prüfung oder Dokumentenmappe, schreiben Sie das in die Anfrage. Das Angebot sagt, was enthalten ist.",
   };
   copy.quotePage = {
     title: "Angebot anfragen",
@@ -296,9 +345,10 @@ export function applyGerman(copy: Copy): void {
     description: "Wie Corivo Angebotsanfragen, Zeichnungen, Analyse-Cookies und die Rechte der Personen behandelt, die eine Anfrage senden.",
     kicker: "RECHTLICHES",
     heading: "Datenschutz",
-    lede: "Diese Seite beschreibt, was das Angebotsformular erfasst, warum es aufbewahrt wird und wer es sonst verarbeitet. Stand 24. November 2026.",
+    lede: "Diese Seite beschreibt, was das Angebotsformular erfasst, warum es aufbewahrt wird und wie Zeichnungen behandelt werden. Stand 24. November 2026.",
     crumb: "Datenschutz",
     updated: "Zuletzt aktualisiert",
+    updatedOn: "24. November 2026",
     who: "Wer verantwortlich ist",
     controller: "ist Verantwortlicher für Anfragen, die über diese Website gesendet werden.",
     emailLead: "Datenschutzanfragen gehen an",
@@ -315,16 +365,12 @@ export function applyGerman(copy: Copy): void {
     why: "Wir nutzen die Anfrage, um ein Angebot zu erstellen, und wenn Sie bestellen, um die Teile zu fertigen, zu versenden und ein späteres Los oder eine Beanstandung zu bearbeiten. Das sind Schritte zu einem Vertrag. Der IP-Hash ist ein berechtigtes Interesse, das Formular nutzbar zu halten. Analyse, wenn Sie sie annehmen, beruht auf Einwilligung. Sie können die Analyse ablehnen und trotzdem eine Angebotsanfrage senden.",
     howLongTitle: "Wie lange",
     howLong: "Anfragedatensätze und Zeichnungen werden aufbewahrt, damit wir anbieten, fertigen und auf eine Angebotsreferenz zurückkommen können. Sie können uns bitten, eine Anfrage zu löschen, aus der kein Auftrag wurde. Datensätze, aus denen ein Auftrag wurde, bleiben so lange, wie Auftrag, Rechnung und eine Beanstandung zu den Teilen es verlangen.",
-    processorsTitle: "Wer sonst verarbeitet",
-    processorsLead: "Wir verkaufen Anfragedaten nicht. Diese Anbieter verarbeiten sie, um die Website zu betreiben:",
-    supabase: "Supabase speichert den Anfragedatensatz und den privaten Zeichnungsspeicher. Siehe die",
-    resend: "Resend sendet die Benachrichtigung an uns und die Empfangsbestätigung an Sie. Siehe die",
-    host: "Cloudflare betreibt die Website. Siehe die",
-    google: "Google Tag Manager steht auf jeder Seite. Die Messung bleibt aus, bis Sie die Analyse akzeptieren. Siehe die",
-    policy: "Datenschutzerklärung",
-    region: "Die Region ist die, die in diesen Projekten eingestellt ist. Deren Bedingungen beschreiben eine Übermittlung außerhalb des Landes, in dem Sie sind. Zeichnungen werden nicht auf einer öffentlichen Seite veröffentlicht. Download-Links in der internen Benachrichtigung laufen nach sieben Tagen ab.",
+    storageTitle: "Wie wir speichern",
+    storage:
+      "Wir verkaufen Anfragedaten nicht. Anfragedetails und Zeichnungen liegen in einem privaten System, das nur zur Angebotserstellung und, wenn Sie bestellen, zur Fertigung genutzt wird. Zeichnungen werden nicht auf einer öffentlichen Seite veröffentlicht. Interne Download-Links für Zeichnungen laufen, wenn sie genutzt werden, nach sieben Tagen ab.",
     cookiesTitle: "Cookies und Speicher im Browser",
-    cookies: "Das Angebotsformular setzt kein Analyse-Cookie. Google Tag Manager steht auf jeder Seite, damit das Tag gefunden wird. Die Analyse bleibt aus, bis Sie zustimmen. Die Wahl liegt im lokalen Speicher unter corivo-consent. UTM-Parameter und der externe Verweis liegen im Sitzungsspeicher, damit sie am Formular hängen, wenn Sie zuerst eine andere Seite öffnen. Die Danke-Seite liest die Angebotsreferenz aus dem Sitzungsspeicher.",
+    cookies:
+      "Das Angebotsformular setzt kein Analyse-Cookie. Optionale Analyse bleibt aus, bis Sie zustimmen. Die Wahl liegt im lokalen Speicher unter corivo-consent. UTM-Parameter und der externe Verweis liegen im Sitzungsspeicher, damit sie am Formular hängen, wenn Sie zuerst eine andere Seite öffnen. Die Danke-Seite liest die Angebotsreferenz aus dem Sitzungsspeicher.",
     analyticsOff: "Analyse ist auf dieser Website nicht eingeschaltet, deshalb wird kein Analyse-Cookie gesetzt.",
     choice: "Aktuelle Wahl",
     choiceUnset: "nicht gesetzt",
@@ -358,15 +404,19 @@ export function applyGerman(copy: Copy): void {
   };
   copy.tables = {
     material: {
-      caption: "WERKSTOFFE, DIE WIR ANBIETEN",
+      caption: "HÄUFIGE WERKSTOFFE (FREI EINTRAGEN)",
       columns: ["Werkstoff", "Norm", "Form", "Hinweis für die Anfrage"],
       rows: [
         ["DC01", "EN 10130", "Kaltgewalztes Stahlblech", "Nennen Sie die Dicke in Millimetern."],
-        ["S235JR", "EN 10025-2", "Baustahl", "Für Rahmen, Gestelle und dickeres Blech."],
-        ["Verzinkt", "EN 10346", "Zinkbeschichtetes Stahlblech", "Nennen Sie die Auflage, wenn Sie eine bestimmte brauchen, zum Beispiel Z275."],
-        ["304 / 1.4301", "EN 10088", "Edelstahlblech", "Beschreiben Sie die Umgebung in den Notizen."],
-        ["316 / 1.4401", "EN 10088", "Edelstahlblech", "Wenn 304 nicht die richtige Korrosionswahl ist."],
-        ["AW-5052", "EN 485", "Aluminiumblech", "Nennen Sie den Zustand, wenn Sie einen brauchen. Sonst bestätigen wir ihn im Angebot."],
+        ["S235JR / S355JR", "EN 10025-2", "Baustahl / Blech", "Rahmen, Gestelle und dickeres Blech."],
+        ["Verzinkt", "EN 10346", "Zinkbeschichtetes Stahlblech", "Auflage nennen, wenn nötig, zum Beispiel Z275."],
+        ["304 / 1.4301", "EN 10088", "Edelstahlblech oder -stab", "Umgebung in den Notizen beschreiben."],
+        ["316 / 1.4401", "EN 10088", "Edelstahlblech oder -stab", "Wenn 304 nicht die richtige Korrosionswahl ist."],
+        ["430 / 1.4016", "EN 10088", "Ferritischer Edelstahl", "Oft für Geräte- und Zierteile."],
+        ["AW-5052 / AW-5754", "EN 485", "Aluminiumblech", "Zustand nennen, wenn nötig; sonst im Angebot bestätigt."],
+        ["AW-6082", "EN 755", "Aluminiumstab / -platte", "Häufig für CNC-Fräs- und Drehteile."],
+        ["Kupfer / Messing", "—", "Blech, Stab oder Band", "Legierung im Formular nennen, wenn bekannt."],
+        ["Kabel / Ader", "Nach Zeichnung", "Kabelbaum und Konfektion", "Leiter, Isolation und Steckerserie nennen."],
       ],
     },
     tolerance: {
@@ -405,7 +455,7 @@ export function applyGerman(copy: Copy): void {
       caption: "WAS DAS FORMULAR FRAGT",
       columns: ["Feld", "Einheit", "Warum wir fragen"],
       rows: [
-        ["Werkstoff", "Sorte aus der Liste", "Damit das Angebot das richtige Blech oder den richtigen Stab bepreist"],
+        ["Werkstoff", "Freitext (Sorte, Legierung oder Kabeltyp)", "Damit das Angebot den richtigen Werkstoff bepreist"],
         ["Dicke", "Millimeter, optional", "Damit die Zuschnittdicke nicht aus einem PDF geraten wird, wenn Sie sie kennen"],
         ["Stückzahl", "Teile dieser Bestellung", "Damit das Los als Los bepreist wird"],
         ["Geschätzte Jahresmenge", "Teile über zwölf Monate, oder noch nicht bekannt", "Damit ein Wiederholpreis geprüft werden kann"],
@@ -446,8 +496,9 @@ export function applyGerman(copy: Copy): void {
     notesHint: "Ohne Zeichnung das Teil beschreiben. RAL, Beschläge, Schweißhinweise oder NDA-Bitte hier.",
     email: "Geschäftliche E-Mail",
     material: "Werkstoff",
-    materialHint: "Hauptwerkstoff; andere in die Notizen.",
-    materialPlaceholder: "Werkstoff wählen",
+    materialHint: "Sorte, Legierung oder Kabeltyp eintragen. Die Beispiele unten füllen das Feld; danach frei bearbeiten. Gemischte Werkstoffe in die Notizen.",
+    materialPlaceholder: "z. B. DC01 2 mm, Edelstahl 316, AW-6082 oder FLRY 0,75 mm²",
+    materialExamples: ["DC01", "S235JR", "Verzinkt Z275", "Edelstahl 304", "Edelstahl 316", "AW-5052", "AW-6082", "Kupfer", "Messing", "Kabelbaum"],
     quantity: "Stückzahl (diese Bestellung)",
     quantityHint: "Teile in diesem Los.",
     annual: "Geschätzte Jahresmenge",
@@ -485,14 +536,6 @@ export function applyGerman(copy: Copy): void {
     removed: "Datei entfernt.",
     inboxLater: "Das Angebots-Postfach ist noch nicht eingerichtet. Versuchen Sie es später erneut.",
     inboxEmail: "Das Angebots-Postfach ist noch nicht eingerichtet. Senden Sie die Zeichnung an",
-    materials: {
-      DC01: "DC01 kaltgewalztes Stahlblech",
-      S235JR: "S235JR",
-      galvanized: "Verzinktes Stahlblech",
-      "304": "Edelstahl 304",
-      "316": "Edelstahl 316",
-      "aluminium-5052": "Aluminium 5052",
-    },
     countries: countriesDe,
   };
 }

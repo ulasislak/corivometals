@@ -77,7 +77,7 @@ describe("RFQ payload", () => {
 
   it("requires the commercial fields", () => {
     const result = parseRfqPayload(
-      payload({ estimatedAnnualQuantity: "", country: "", material: "titanium" }),
+      payload({ estimatedAnnualQuantity: "", country: "", material: "" }),
       5_000,
     );
     expect(result.ok).toBe(false);
@@ -85,6 +85,13 @@ describe("RFQ payload", () => {
     expect(result.fields?.estimatedAnnualQuantity).toBeTruthy();
     expect(result.fields?.country).toBeUndefined();
     expect(result.fields?.material).toBeTruthy();
+  });
+
+  it("accepts free-text materials outside the old grade list", () => {
+    const result = parseRfqPayload(payload({ material: "Titanium Grade 5 / Ti-6Al-4V" }), 5_000);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.material).toBe("Titanium Grade 5 / Ti-6Al-4V");
   });
 
   it("accepts a description without a drawing, an unknown annual quantity, and a flexible date", () => {

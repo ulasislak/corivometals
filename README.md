@@ -30,7 +30,7 @@ Next.js 15 (App Router), TypeScript, Tailwind, Supabase (Postgres and private St
 
 Use Node.js 22.23 or newer. The Cloudflare CLI refuses older 22.x releases.
 
-`NEXT_PUBLIC_*` values are baked in at build time. Set `NEXT_PUBLIC_SITE_URL=https://getcorivo.com` before a production build. On Workers Builds, put those variables in the build environment.
+`NEXT_PUBLIC_*` values are baked in at build time. Set `NEXT_PUBLIC_SITE_URL=https://getcorivo.com` and `NEXT_PUBLIC_CONTACT_EMAIL=ulas@getcorivo.com` before a production build. On Workers Builds, put those variables in the build environment.
 
 These server values are Worker secrets. Add the filled ones in Workers Builds. A secret is included only when its value is set at build time. Resend stays off until those three values exist:
 
@@ -38,8 +38,8 @@ These server values are Worker secrets. Add the filled ones in Workers Builds. A
 - `RATE_LIMIT_SALT`
 - `QUOTE_INBOX_KEY`
 - `RESEND_API_KEY`
-- `RESEND_FROM_EMAIL`
-- `QUOTE_NOTIFY_EMAIL`
+- `RESEND_FROM_EMAIL` (use `ulas@getcorivo.com` once the domain is verified)
+- `QUOTE_NOTIFY_EMAIL` (use `ulas@getcorivo.com`)
 
 Sign in, build, and send the secrets with the first deploy:
 

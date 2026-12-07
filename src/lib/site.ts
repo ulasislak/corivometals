@@ -13,7 +13,7 @@ export const siteUrl = trimTrailingSlash(
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
 );
 
-export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "ulas@getcorivo.com";
 export const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
 
 export const company = {

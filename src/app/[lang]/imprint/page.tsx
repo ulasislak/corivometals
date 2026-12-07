@@ -51,6 +51,10 @@ export default async function ImprintPage({ params }: Props) {
                         {/* Placeholder — fill via NEXT_PUBLIC_COMPANY_* env; do not invent legal data */}
                         {notPublished}
                       </span>
+                    ) : row.label === (page.labels[8] ?? "Email") && contactEmail ? (
+                      <a className="text-amber-800 underline decoration-amber-800/40 underline-offset-4" href={`mailto:${contactEmail}`}>
+                        {contactEmail}
+                      </a>
                     ) : (
                       row.value
                     )}
